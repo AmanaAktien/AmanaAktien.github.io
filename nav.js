@@ -3,7 +3,7 @@
 'use strict';
 document.documentElement.setAttribute('data-theme','light');
 const groups=[
- {label:'Halal Aktien',links:[['aktien-analysen.html','Aktienanalysen','Unternehmen und Halal-Screenings'],['watchlist.html','Aktien-Watchlist','Aktien und Kennzahlen entdecken'],['suche.html','Aktien suchen','Unternehmen und Analysen finden']]},
+ {label:'Halal Aktien',links:[['aktien-analysen.html','Schriftliche Aktienanalysen','Ausführliche Artikel lesen'],['video-analysen.html','Videoanalysen','Direkt auf YouTube ansehen'],['watchlist.html','Aktien-Watchlist','Aktien und Kennzahlen entdecken'],['suche.html','Aktien suchen','Unternehmen und Analysen finden']]},
  {label:'Halal ETFs',links:[['halal-etf-liste.html','ETF-Vergleich','Islamische ETFs und ETCs im Überblick'],['vergleich.html','Eigener ETF-Vergleich','Kennzahlen selbst gegenüberstellen'],['halal-etfs.html','ETF-Grundlagen','So funktionieren Halal ETFs'],['sukuk-erklaert.html','Sukuk','Islamische Anlageinstrumente verstehen']]},
  {label:'Finanzwissen',links:[['blog.html','Blog & Ratgeber','Artikel und Grundlagen'],['halal-investieren-anfaenger.html','Für Anfänger','Schritt für Schritt einsteigen'],['ist-aktien-investieren-halal.html','Ist Investieren halal?','Islamische Grundlagen'],['aaoifi-standard-erklaert.html','AAOIFI & Screening','Standards im Vergleich'],['purification-erklaert.html','Purification','Bereinigung verstehen'],['lexikon.html','Islamic Finance Lexikon','Begriffe nachschlagen']]},
  {label:'Rechner',links:[['rechner.html#purification','Purification-Rechner','Bereinigungsbetrag berechnen'],['rechner.html#zakat','Zakat-Rechner','Zakat-Beispielrechnung'],['rechner.html#sparplan','Sparplanrechner','Vermögensentwicklung simulieren']]},
