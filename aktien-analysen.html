@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark">
+<html lang="de" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://amanaaktien.github.io/aktien-analysen.html">
-<title>Halal Aktien-Analysen 2026 – AAOIFI-geprüft auf Deutsch | Amana Aktien</title>
+<link rel="canonical" href="https://amanaaktien.de/aktien-analysen.html">
+<title>Halal Aktien-Analysen 2026 – nach AAOIFI-Kriterien analysiert auf Deutsch | Amana Aktien</title>
 <meta name="description" content="Fundierte Halal-Aktienanalysen nach AAOIFI-Standard auf Deutsch. Mit Video und Artikel: Arista Networks, ServiceNow, Apple, Kimberly-Clark und mehr – scharia-konform geprüft.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
@@ -14,21 +14,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23B8860B'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white'>☪</text></svg>">
 
-<script>
-(function(){var t=localStorage.getItem('aa_theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();
-</script>
-
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root,[data-theme="dark"]{
-  --bg:#0D0D0D;--bg2:#161616;--bg3:#1E1E1E;
-  --text:#E8E4DC;--text2:#bbb;--muted:#666;
-  --border:rgba(201,168,76,.2);--border2:rgba(255,255,255,.06);
-  --gold:#C9A84C;--gold-glow:rgba(201,168,76,.12);
-  --green:#3D9970;--green-bg:rgba(61,153,112,.1);
-}
-[data-theme="light"]{
+:root,[data-theme="light"]{
   --bg:#F8F6F1;--bg2:#FFFFFF;--bg3:#F0EDE6;
   --text:#1A1814;--text2:#555;--muted:#999;
   --border:rgba(160,120,48,.2);--border2:rgba(0,0,0,.06);
@@ -128,6 +117,7 @@ footer a:hover{color:var(--gold)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<link rel="stylesheet" href="site-light.css">
 </head>
 <body>
 
@@ -137,7 +127,7 @@ footer a:hover{color:var(--gold)}
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-tag">☪ AAOIFI-Standard</div>
-    <h1>Halal <em>Aktien-Analysen</em></h1>
+    <h1>Halal <em>Aktien-Analysen</em></h1><p style="max-width:700px;margin:1rem auto;color:var(--text2)">Die Einstufungen beziehen sich auf den jeweiligen Analysezeitpunkt. Keine Live-Prüfung oder Zertifizierung.</p>
     <p class="hero-lead">Fundierte Fundamentalanalysen scharia-konformer Aktien – auf Deutsch, mit Halal-Check nach AAOIFI-Standard. Jede Analyse enthält Kennzahlen und islamische Beurteilung, viele zusätzlich ein Video.</p>
     <div class="hero-stats">
       <div><div class="stat-val" id="statCount">0</div><div class="stat-lbl">Analysen</div></div>
@@ -186,7 +176,7 @@ const ANALYSEN = [
   {
     ticker:'RACE',name:'Ferrari N.V.',sektor:'auto',sektorLabel:'Luxus-Automobil',
     halal:true,standard:'AAOIFI',ytId:'Ss_CyIxKNeI',
-    desc:'Ferrari besteht das AAOIFI-Screening mit Bravour. Schulden weit unter 30%, Zinsanteil minimal – einer der saubersten Luxuswerte für halal-bewusste Anleger.',
+    desc:'Geschäftsmodell und Finanzkennzahlen im historischen Screening nach AAOIFI-Kriterien.',
     datum:'2026',artikel:'ferrari-aktie-halal-oder-haram.html'
   },
   {
@@ -198,13 +188,13 @@ const ANALYSEN = [
   {
     ticker:'ANET',name:'Arista Networks',sektor:'tech',sektorLabel:'Netzwerk-Technologie',
     halal:true,standard:'AAOIFI',ytId:'4ER2QhbDhIQ',
-    desc:'4.387% Rendite in 10 Jahren. Weltmarktführer für Cloud-Netzwerk-Switches – fundamentalstarkes Wachstumsunternehmen mit beeindruckender Marge.',
+    desc:'Analyse des Geschäftsmodells, der historischen Wertentwicklung und der Finanzkennzahlen eines Netzwerk-Technologieunternehmens.',
     datum:'April 2026',artikel:null
   },
   {
     ticker:'NOW',name:'ServiceNow',sektor:'tech',sektorLabel:'Enterprise Software',
     halal:true,standard:'AAOIFI',ytId:'2vNn1v-eCBc',
-    desc:'58% gefallen – Kaufchance oder Value Trap? ServiceNow ist einer der stärksten SaaS-Anbieter für IT-Workflows mit >25% Umsatzwachstum.',
+    desc:'Analyse von Geschäftsmodell, Wachstum, Bewertung und Risiken eines Softwareunternehmens.',
     datum:'Mai 2026',artikel:null
   },
   {
@@ -224,8 +214,8 @@ const ANALYSEN = [
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 
 function halalBadge(h){
-  if(h===true) return '<span class="badge badge-halal">✓ Halal</span>';
-  if(h===false) return '<span class="badge badge-haram">✗ Nicht Halal</span>';
+  if(h===true) return '<span class="badge badge-halal">✓ Historisch bestanden</span>';
+  if(h===false) return '<span class="badge badge-haram">✗ Historisch nicht bestanden</span>';
   return '<span class="badge badge-pending">⏳ Prüfung</span>';
 }
 

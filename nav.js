@@ -5,25 +5,7 @@
 (function () {
   'use strict';
 
-  /* ── Google Analytics (gtag.js) Integration ────────────────── */
-  try {
-    // 1. Externes Google-Skript erstellen und asynchron in den <head> einbinden
-    var gaScript = document.createElement('script');
-    gaScript.async = true;
-    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-VBKDTGTEV9';
-    document.head.appendChild(gaScript);
-
-    // 2. Google Analytics Datenschicht (dataLayer) und Funktionen initialisieren
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function() { dataLayer.push(arguments); };
-    gtag('js', new Date());
-    
-    // Konfiguration laden
-    gtag('config', 'G-VBKDTGTEV9');
-  } catch (e) {
-    console.warn('Google Analytics konnte nicht geladen werden:', e);
-  }
-
+  // Analytics disabled until a separate, tested opt-in is available.
   document.documentElement.setAttribute('data-theme', 'light');
 
   /* ── Styles ───────────────────────────────────────────────── */
@@ -74,7 +56,7 @@
     .aa-nav-links a {
       font-family:'DM Sans', sans-serif;
       font-size:.8rem; font-weight:600;
-      padding:.45rem .9rem; border-radius:4px;
+      padding:.45rem .6rem; border-radius:4px;
       color:var(--muted); text-decoration:none;
       transition:color .2s, background .2s;
       white-space:nowrap;
@@ -111,7 +93,7 @@
       position:fixed; top:62px; left:0; right:0; bottom:0;
       background:var(--bg);
       display:flex; flex-direction:column;
-      align-items:center; justify-content:flex-start; gap:clamp(.65rem,3vh,1.6rem); overflow-y:auto; padding:1.5rem 1rem;
+      align-items:center; justify-content:flex-start; gap:clamp(.5rem,2vh,1.2rem); overflow-y:auto; padding:1.5rem 1rem;
       opacity:0; pointer-events:none;
       transition:opacity .3s; z-index:199;
     }
@@ -129,7 +111,7 @@
       font-size:1.2rem;
       font-weight:700;
     }
-    @media (max-width:1120px) {
+    @media (max-width:1200px) {
       .aa-nav-links { display:none !important; }
       .aa-hamburger { display:flex !important; }
     }
@@ -162,7 +144,8 @@
         <li><a href="blog.html" ${isActive('blog.html')}>Blog</a></li>
         <li><a href="ueber-mich.html" ${isActive('ueber-mich.html')}>Über mich</a></li>
         <li><a href="mitwirken.html" ${isActive('mitwirken.html')}>Mitwirken</a></li>
-        <li><a href="beratung.html" ${isActive('beratung.html')} class="aa-nav-premium">💬 Beratung buchen</a></li>
+        <li><a href="rechner.html" ${isActive('rechner.html')}>Rechner</a></li>
+        <li><a href="beratung.html" class="aa-nav-premium${page === 'beratung.html' ? ' aa-nav-active' : ''}">Bildungsgespräch</a></li>
       </ul>
       <div class="aa-nav-right">
         <button class="aa-hamburger" id="aa-hamburgerBtn" aria-label="Menü">
@@ -179,7 +162,8 @@
     <a href="blog.html">Blog</a>
     <a href="ueber-mich.html">Über mich</a>
     <a href="mitwirken.html">Mitwirken</a>
-    <a href="beratung.html" class="aa-mobile-premium">💬 Beratung buchen</a>
+    <a href="rechner.html">Rechner</a>
+    <a href="beratung.html" class="aa-mobile-premium">Bildungsgespräch</a>
   </div>`;
 
   /* ── Nav einfügen + Events ── */

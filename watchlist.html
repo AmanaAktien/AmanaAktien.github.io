@@ -1,31 +1,23 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark">
+<html lang="de" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://amanaaktien.github.io/watchlist.html">
+<link rel="canonical" href="https://amanaaktien.de/watchlist.html">
 <title>Halal Aktien Watchlist – Amana Aktien</title>
-<meta name="description" content="Die komplette Halal Aktien Watchlist von Amana Aktien – AAOIFI-geprüfte Qualitätsaktien mit Kennzahlen, Sparplan-Info und Halal-Status.">
+<meta name="description" content="Die komplette Halal Aktien Watchlist von Amana Aktien – nach AAOIFI-Kriterien analysierte Qualitätsaktien mit Kennzahlen, Sparplan-Info und Halal-Status.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Halal Aktien Watchlist – Amana Aktien">
-<meta property="og:description" content="AAOIFI-geprüfte Watchlist mit Kennzahlen, Dividenden, KGV und Sparplan-Info für Muslime in Deutschland.">
-<meta property="og:url" content="https://amanaaktien.github.io/watchlist.html">
+<meta property="og:description" content="nach AAOIFI-Kriterien analysierte Watchlist mit Kennzahlen, Dividenden, KGV und Sparplan-Info für Muslime in Deutschland.">
+<meta property="og:url" content="https://amanaaktien.de/watchlist.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23B8860B'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white'>☪</text></svg>">
-<script>(function(){var t=localStorage.getItem('aa_theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root,[data-theme="dark"]{
-  --bg:#0D0D0D;--bg2:#161616;--bg3:#1E1E1E;
-  --text:#E8E4DC;--text2:#bbb;--muted:#888;
-  --border:rgba(201,168,76,.2);--gold:#C9A84C;
-  --gold-glow:rgba(201,168,76,.12);--green:#3D9970;
-  --tag-bg:rgba(201,168,76,.1);
-}
-[data-theme="light"]{
+:root,[data-theme="light"]{
   --bg:#F8F6F1;--bg2:#FFFFFF;--bg3:#F0EDE6;
   --text:#1A1814;--text2:#444;--muted:#888;
   --border:rgba(160,120,48,.22);--gold:#A07830;
@@ -46,8 +38,8 @@ a{text-decoration:none;color:inherit}
 .nav-links a{font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.04em;transition:color .2s}
 .nav-links a:hover,.nav-links a.active{color:var(--text)}
 .nav-links a.active{color:var(--gold)}
-.nav-theme{background:none;border:1px solid var(--border);color:var(--muted);border-radius:6px;padding:.3rem .55rem;font-size:.75rem;cursor:pointer;transition:border-color .2s,color .2s}
-.nav-theme:hover{border-color:var(--gold);color:var(--gold)}
+
+
 @media(max-width:640px){.nav-links a:not(.active){display:none}}
 
 /* ── HERO ── */
@@ -122,31 +114,22 @@ footer a:hover{color:var(--gold)}
   .page-hero{padding:2.5rem 1rem 2rem}
 }
 </style>
+<link rel="stylesheet" href="site-light.css">
 </head>
 <body>
 
 <!-- NAV -->
-<nav class="site-nav">
-  <a href="index.html" class="nav-logo">☪ <span>Amana</span> Aktien</a>
-  <div class="nav-links">
-    <a href="aktien-analysen.html">Analysen</a>
-    <a href="watchlist.html" class="active">Watchlist</a>
-    <a href="halal-etf-liste.html">ETFs</a>
-    <a href="blog.html">Blog</a>
-    <a href="mitwirken.html">Mitwirken</a>
-    <button class="nav-theme" id="themeToggle" aria-label="Theme wechseln">☀︎</button>
-  </div>
-</nav>
+<div id="site-nav"></div><script src="nav.js"></script>
 
 <!-- HERO -->
 <section class="page-hero">
   <div class="hero-inner">
     <div class="hero-tag">☪ AAOIFI-Standard · Halal geprüft</div>
     <h1>Halal Aktien <em>Watchlist</em></h1>
-    <p class="hero-lead">Alle Qualitätsaktien auf einen Blick – scharia-konform geprüft, mit Kennzahlen, Dividende und Sparplan-Info.</p>
+    <p class="hero-lead">Historische Auswahl von Aktien mit Kennzahlen und Sparplan-Informationen. Kein Live-Screening; Aktualität und Halal-Status bitte eigenständig prüfen.</p>
     <div class="hero-stats">
       <div><div class="stat-val" id="heroTotal">88</div><div class="stat-lbl">Aktien</div></div>
-      <div><div class="stat-val">100%</div><div class="stat-lbl">HALAL</div></div>
+      <div><div class="stat-val">Historisch</div><div class="stat-lbl">Screening-Daten</div></div>
       <div><div class="stat-val">AAOIFI</div><div class="stat-lbl">Standard</div></div>
     </div>
   </div>
@@ -156,7 +139,7 @@ footer a:hover{color:var(--gold)}
 <div class="controls" id="watchlistSection">
   <div class="search-wrap">
     <span class="search-icon">🔍</span>
-    <input type="text" id="searchInput" placeholder="Aktie oder Land suchen…">
+    <input type="text" id="searchInput" placeholder="Aktie oder Land suchen…" aria-label="Aktien suchen">
   </div>
   <select id="sectorFilter"><option value="">Alle Sektoren</option></select>
   <select id="countryFilter"><option value="">Alle Länder</option></select>
@@ -194,8 +177,8 @@ footer a:hover{color:var(--gold)}
         <th data-col="mkcap">Marktkapitalisierung</th>
         <th data-col="div">Dividende %</th>
         <th data-col="kgv">KGV</th>
-        <th data-col="kursziel">Kursziel</th>
-        <th data-col="rendite">Rendite Poten. %</th>
+        <th data-col="kursziel">Historisches Kursziel</th>
+        <th data-col="rendite">Historisches Potenzial %</th>
         <th data-col="schulden">Schuldenquote %</th>
         <th data-col="sparplan">Sparplan</th>
         <th data-col="status">Status</th>
@@ -211,28 +194,16 @@ footer a:hover{color:var(--gold)}
 
 <!-- DISCLAIMER -->
 <div class="disclaimer">
-  ⚠️ <strong>Kein Anlageberatung.</strong> Diese Watchlist dient ausschließlich der Information und Bildung. Sie stellt keine Empfehlung zum Kauf oder Verkauf von Wertpapieren dar. Bitte führe eigene Recherchen durch und wende dich bei Bedarf an einen zugelassenen Finanzberater.
+  ⚠️ <strong>Keine Anlageberatung.</strong> Diese Watchlist dient ausschließlich der Information und Bildung. Sie stellt keine Empfehlung zum Kauf oder Verkauf von Wertpapieren dar. Bitte führe eigene Recherchen durch und wende dich bei Bedarf an einen zugelassenen Finanzberater.
 </div>
 
 <!-- FOOTER -->
 <footer>
-  <p>© 2026 Amana Aktien – Youssef Chafi · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="disclaimer.html">Disclaimer</a></p>
+  <p>© 2026 Amana Aktien – Youssef Chafi · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="disclaimer.html">Haftungsausschluss</a></p>
   <p style="margin-top:.5rem">⚠️ Keine Anlageberatung. Alle Inhalte dienen der Information und Bildung.</p>
 </footer>
 
 <script>
-// ── THEME TOGGLE ──
-const themeBtn = document.getElementById('themeToggle');
-function applyTheme(t){
-  document.documentElement.setAttribute('data-theme',t);
-  localStorage.setItem('aa_theme',t);
-  themeBtn.textContent = t==='dark'?'☀︎':'☾';
-}
-applyTheme(localStorage.getItem('aa_theme')||'dark');
-themeBtn.addEventListener('click',()=>{
-  applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
-});
-
 // ── DATA ──
 const RAW = [
   ["Ambu","Dänemark","Ausrüstung Gesundheitswesen","2.277",0.64,35.7,"13.34 EUR",56.2,7.2,"Consors,Trade Republic,Scalable Capital,finanzen.net zero,Smartbroker+"],
