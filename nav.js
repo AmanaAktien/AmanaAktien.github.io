@@ -129,7 +129,7 @@
       font-size:1.2rem;
       font-weight:700;
     }
-    @media (max-width:768px) {
+    @media (max-width:980px) {
       .aa-nav-links { display:none !important; }
       .aa-hamburger { display:flex !important; }
     }
@@ -160,6 +160,7 @@
         <li><a href="watchlist.html" ${isActive('watchlist.html')}>📋 Watchlist</a></li>
         <li><a href="halal-etf-liste.html" ${isActive('halal-etf-liste.html')}>Halal ETFs</a></li>
         <li><a href="blog.html" ${isActive('blog.html')}>Blog</a></li>
+        <li><a href="ueber-mich.html" ${isActive('ueber-mich.html')}>Über mich</a></li>
         <li><a href="beratung.html" ${isActive('beratung.html')} class="aa-nav-premium">💬 Beratung buchen</a></li>
       </ul>
       <div class="aa-nav-right">
@@ -175,6 +176,7 @@
     <a href="watchlist.html">📋 Watchlist</a>
     <a href="halal-etf-liste.html">Halal ETFs</a>
     <a href="blog.html">Blog</a>
+    <a href="ueber-mich.html">Über mich</a>
     <a href="beratung.html" class="aa-mobile-premium">💬 Beratung buchen</a>
   </div>`;
 
