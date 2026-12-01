@@ -2,6 +2,8 @@
 <html lang="de" data-theme="light">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://amanaaktien.de/">
@@ -11,24 +13,16 @@
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Amana Aktien – Halal Investieren auf Deutsch">
 <meta property="og:description" content="nach AAOIFI-Kriterien analysierte Aktienanalysen, Halal-ETFs & Wissen für Muslime in Deutschland.">
-<meta property="og:image" content="https://img.youtube.com/vi/Ss_CyIxKNeI/maxresdefault.jpg">
+<meta property="og:image" content="https://amanaaktien.de/logo.svg">
 <meta property="og:url" content="https://amanaaktien.de/">
 <meta name="twitter:card" content="summary_large_image">
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Amana Aktien",
-  "publisher": {"@id":"https://amanaaktien.de/#organization"},
-  "url": "https://amanaaktien.de/"
-}
-</script>
+
 
 
 
 <style>
-:root,[data-theme="light"]{--bg:#F8F6F1;--bg2:#FFFFFF;--bg3:#F0EDE6;--text:#1A1814;--text2:#444;--muted:#888;--border:rgba(160,120,48,.22);--gold:#A07830;--gold-glow:rgba(160,120,48,.1);--green:#2D7A55}
+:root,[data-theme="light"]{--bg:#F8F6F1;--bg2:#FFFFFF;--bg3:#F0EDE6;--text:#1A1814;--text2:#444;--muted:#625b50;--border:rgba(160,120,48,.22);--gold:#805b20;--gold-glow:rgba(160,120,48,.1);--green:#2D7A55}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;transition:background .25s,color .25s}
 a{text-decoration:none;color:inherit}
@@ -49,7 +43,7 @@ h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15}
 .hero h1 em{font-style:normal;color:var(--gold)}
 .hero-lead{font-size:1.05rem;color:var(--text2);max-width:600px;margin:0 auto 2.25rem;line-height:1.8}
 .hero-cta{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem}
-.btn-primary{background:var(--gold);color:#0D0D0D;font-weight:700;font-size:.85rem;padding:.8rem 1.6rem;border-radius:6px;letter-spacing:.04em;transition:transform .15s,opacity .2s}
+.btn-primary{background:var(--gold);color:#fff;font-weight:700;font-size:.85rem;padding:.8rem 1.6rem;border-radius:6px;letter-spacing:.04em;transition:transform .15s,opacity .2s}
 .btn-primary:hover{opacity:.9;transform:translateY(-1px)}
 .btn-secondary{background:transparent;color:var(--text);font-weight:700;font-size:.85rem;padding:.8rem 1.6rem;border-radius:6px;border:1px solid var(--border);transition:border-color .2s,background .2s}
 .btn-secondary:hover{border-color:var(--gold);background:var(--gold-glow)}
@@ -76,7 +70,7 @@ h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15}
 .yt-banner-text{flex:1;min-width:220px}
 .yt-banner-text strong{display:block;font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--text);margin-bottom:.4rem}
 .yt-banner-text p{font-size:.88rem;color:var(--muted);line-height:1.7}
-.btn-yt{background:#FF0000;color:#fff;font-weight:700;font-size:.85rem;padding:.8rem 1.5rem;border-radius:6px;display:inline-flex;align-items:center;gap:.5rem;flex-shrink:0;transition:opacity .2s,transform .15s}
+.btn-yt{background:#b91c1c;color:#fff;font-weight:700;font-size:.85rem;padding:.8rem 1.5rem;border-radius:6px;display:inline-flex;align-items:center;gap:.5rem;flex-shrink:0;transition:opacity .2s,transform .15s}
 .btn-yt:hover{opacity:.9;transform:translateY(-1px)}
 footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;text-align:center;transition:background .25s}
 footer p{font-size:.72rem;color:var(--muted)}
@@ -93,9 +87,11 @@ footer a:hover{color:var(--gold)}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://amanaaktien.de/#website","url":"https://amanaaktien.de/","name":"Amana Aktien","alternateName":"Amana Aktien + ETFs","publisher":{"@id":"https://amanaaktien.de/#organization"}}</script>
 </head>
 <body>
+<a class="aa-skip" href="#main-content">Zum Hauptinhalt springen</a>
 
 <div id="site-nav"><nav class="aa-static-nav" aria-label="Hauptnavigation"><a href="index.html">Startseite</a><a href="aktien-analysen.html">Halal Aktien</a><a href="halal-etf-liste.html">Halal ETFs</a><a href="blog.html">Finanzwissen</a><a href="rechner.html">Rechner</a><a href="methodik.html">Analysemethodik</a><a href="mitwirken.html">Mitwirken</a><a href="beratung.html">Bildungsgespräch</a></nav></div>
-<script src="nav.js"></script>
+<script src="nav.js" defer></script>
+<main id="main-content" tabindex="-1">
 
 <section class="hero">
   <div class="hero-inner">
@@ -125,13 +121,13 @@ footer a:hover{color:var(--gold)}
     <a href="aktien-analysen.html" class="card">
       <div class="card-icon">📊</div>
       <h3>Halal Aktienanalysen</h3>
-      <p>Fundierte Einzelaktien-Analysen nach AAOIFI mit Video, Kennzahlen und Halal-Urteil.</p>
+      <p>Schriftliche Unternehmensanalysen mit Kennzahlen und historischen Halal-Screenings.</p>
       <span class="card-link">Analysen ansehen →</span>
     </a>
     <a href="halal-etf-liste.html" class="card">
       <div class="card-icon">💼</div>
       <h3>Halal ETFs</h3>
-      <p>Alle Halal-ETFs für deutsche Anleger – iShares, Invesco, AMAL, UMMA & Sukuk.</p>
+      <p>Eine Auswahl islamischer ETFs für deutsche Anleger – iShares, Invesco, AMAL, UMMA & Sukuk.</p>
       <span class="card-link">ETF-Liste öffnen →</span>
     </a>
     <a href="blog.html" class="card">
@@ -154,9 +150,9 @@ footer a:hover{color:var(--gold)}
   </div>
 </div>
 
-<section class="sec" aria-labelledby="video-title"><div class="sec-label">YouTube</div><h2 class="sec-title" id="video-title">Videoanalysen</h2><p>Aktienanalysen im Videoformat findest du in einer eigenen Übersicht.</p><a class="btn-secondary" href="video-analysen.html">Videoanalysen ansehen →</a></section><section class="sec" aria-labelledby="latest-title"><div class="sec-label">Aktienwissen</div><h2 class="sec-title" id="latest-title">Schriftliche Aktienanalysen</h2><div class="cards"><a class="card" href="kimberly-clark-aktie-halal-oder-haram.html"><h3>Kimberly-Clark</h3><p>Geschäftsmodell, Kennzahlen, Dividende und Halal-Check.</p><span class="card-link">Analyse lesen →</span></a><a class="card" href="ferrari-aktie-halal-oder-haram.html"><h3>Ferrari</h3><p>Unternehmensanalyse und Scharia-Screening.</p><span class="card-link">Analyse lesen →</span></a><a class="card" href="aktien-analysen.html"><h3>Alle schriftlichen Analysen</h3><p>Unternehmensanalysen als Artikel entdecken.</p><span class="card-link">Übersicht öffnen →</span></a></div></section><section class="sec"><div class="sec-label">Kostenlose Werkzeuge</div><h2 class="sec-title">Rechner für deinen Alltag</h2><div class="cards"><a class="card" href="rechner.html#purification"><h3>Purification</h3><p>Bereinigungsbetrag aus einem bekannten Anteil berechnen.</p></a><a class="card" href="rechner.html#zakat"><h3>Zakat</h3><p>Beispielrechnung mit eigenen Bemessungsgrundlagen.</p></a><a class="card" href="rechner.html#sparplan"><h3>Sparplan</h3><p>Vermögensentwicklung mit eigenen Annahmen simulieren.</p></a></div></section></section>
+<section class="sec" aria-labelledby="video-title"><div class="sec-label">YouTube</div><h2 class="sec-title" id="video-title">Videoanalysen</h2><p>Aktienanalysen im Videoformat findest du in einer eigenen Übersicht.</p><a class="btn-secondary" href="video-analysen.html">Videoanalysen ansehen →</a></section><section class="sec" aria-labelledby="latest-title"><div class="sec-label">Aktienwissen</div><h2 class="sec-title" id="latest-title">Schriftliche Aktienanalysen</h2><div class="cards"><a class="card" href="kimberly-clark-aktie-halal-oder-haram.html"><h3>Kimberly-Clark</h3><p>Geschäftsmodell, Kennzahlen, Dividende und Halal-Check.</p><span class="card-link">Analyse lesen →</span></a><a class="card" href="ferrari-aktie-halal-oder-haram.html"><h3>Ferrari</h3><p>Unternehmensanalyse und Scharia-Screening.</p><span class="card-link">Analyse lesen →</span></a><a class="card" href="aktien-analysen.html"><h3>Alle schriftlichen Analysen</h3><p>Unternehmensanalysen als Artikel entdecken.</p><span class="card-link">Übersicht öffnen →</span></a></div></section><section class="sec"><div class="sec-label">Kostenlose Werkzeuge</div><h2 class="sec-title">Rechner für deinen Alltag</h2><div class="cards"><a class="card" href="rechner.html#purification"><h3>Purification</h3><p>Bereinigungsbetrag aus einem bekannten Anteil berechnen.</p></a><a class="card" href="rechner.html#zakat"><h3>Zakat</h3><p>Beispielrechnung mit eigenen Bemessungsgrundlagen.</p></a><a class="card" href="rechner.html#sparplan"><h3>Sparplan</h3><p>Vermögensentwicklung mit eigenen Annahmen simulieren.</p></a></div></section>
 <section class="sec" aria-labelledby="community-heading"><div class="beratung-banner" style="margin:0 auto"><div style="flex:1;min-width:0"><div class="author-label">Gemeinschaftsprojekt</div><h2 id="community-heading" style="margin:.5rem 0">Teile dein Wissen mit anderen</h2><p>Reich deine eigenen Halal-Aktienanalysen, ETF-Analysen oder Artikel ein. Du brauchst keine Programmierkenntnisse. Nach redaktioneller Prüfung kann dein Beitrag auf Amana Aktien erscheinen.</p></div><a class="btn-secondary" href="mitwirken.html">Jetzt mitwirken →</a></div></section>
-<aside class="aa-sources"><h2>Weiterführende Inhalte</h2><ul><li><a href="lexikon.html">Islamic Finance Lexikon</a></li><li><a href="halal-etfs.html">Halal-ETF-Grundlagen</a></li><li><a href="vergleich.html">ETF-Vergleich</a></li><li><a href="links.html">Offizielle Kanäle</a></li></ul></aside><footer class="aa-footer"><div class="aa-footer-inner"><a href="index.html"><img src="logo.svg" width="200" height="60" alt="Amana Aktien + ETFs"></a><div><a href="aktien-analysen.html">Aktienanalysen</a> · <a href="halal-etf-liste.html">Halal ETFs</a> · <a href="blog.html">Finanzwissen</a> · <a href="methodik.html">Analysemethodik</a> · <a href="mitwirken.html">Mitwirken</a></div><div><a href="https://www.youtube.com/@AmanaAktien">YouTube</a> · <a href="https://www.instagram.com/amanaaktien/">Instagram</a> · <a href="https://www.tiktok.com/@amana_aktien">TikTok</a> · <a href="mailto:amanaaktien@outlook.de">Kontakt</a></div><div><a href="ueber-mich.html">Über mich</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="disclaimer.html">Haftungsausschluss</a></div><p>© Amana Aktien · Allgemeine Finanzbildung, keine individuelle Anlageberatung. Kapitalverluste bis zum Totalverlust sind möglich. Halal-Screenings sind keine religiöse Zertifizierung.</p></div></footer>
+<aside class="aa-sources"><h2>Weiterführende Inhalte</h2><ul><li><a href="lexikon.html">Islamic Finance Lexikon</a></li><li><a href="halal-etfs.html">Halal-ETF-Grundlagen</a></li><li><a href="vergleich.html">ETF-Vergleich</a></li><li><a href="links.html">Offizielle Kanäle</a></li></ul></aside></main><footer class="aa-footer"><div class="aa-footer-inner"><a href="index.html"><img src="logo.svg" width="200" height="60" alt="Amana Aktien + ETFs"></a><div><a href="aktien-analysen.html">Aktienanalysen</a> · <a href="halal-etf-liste.html">Halal ETFs</a> · <a href="blog.html">Finanzwissen</a> · <a href="methodik.html">Analysemethodik</a> · <a href="mitwirken.html">Mitwirken</a></div><div><a href="https://www.youtube.com/@AmanaAktien">YouTube</a> · <a href="https://www.instagram.com/amanaaktien/">Instagram</a> · <a href="https://www.tiktok.com/@amana_aktien">TikTok</a> · <a href="mailto:amanaaktien@outlook.de">Kontakt</a></div><div><a href="ueber-mich.html">Über mich</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="disclaimer.html">Haftungsausschluss</a></div><p>© Amana Aktien · Allgemeine Finanzbildung, keine individuelle Anlageberatung. Kapitalverluste bis zum Totalverlust sind möglich. Halal-Screenings sind keine religiöse Zertifizierung.</p></div></footer>
 
 </body>
 </html>

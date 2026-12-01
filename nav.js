@@ -14,7 +14,7 @@ const isCurrent=href=>href.split('#')[0]===page && (!href.includes('#')||locatio
 const style=document.createElement('style');
 style.textContent=`
 #aa-nav .aa-brand-copy{padding-top:12px}#aa-nav .aa-brand-stock{position:relative;display:inline-block}#aa-nav .aa-etf-badge{position:absolute;right:0;top:-15px;background:#0859d7;color:#fff;font:700 10px/1.1 Arial,sans-serif;padding:3px 5px;border-radius:3px;white-space:nowrap;transform:rotate(-4deg);letter-spacing:0}
-:root,[data-theme="light"]{--bg:#F8F6F1;--bg2:#fff;--bg3:#F0EDE6;--text:#1A1814;--text2:#444;--muted:#888;--border:rgba(160,120,48,.25);--gold:#A07830;--gold-glow:rgba(160,120,48,.1);--nav-bg:#fff}
+:root,[data-theme="light"]{--bg:#F8F6F1;--bg2:#fff;--bg3:#F0EDE6;--text:#1A1814;--text2:#444;--muted:#625b50;--border:rgba(160,120,48,.25);--gold:#805b20;--gold-glow:rgba(160,120,48,.1);--nav-bg:#fff}
 body{background:var(--bg)!important;color:var(--text)!important}
 #aa-nav,#aa-nav *{box-sizing:border-box}
 #aa-nav{position:sticky;top:0;z-index:500;background:#fff;border-bottom:1px solid #e6dece;padding:0 24px;font-family:'DM Sans',system-ui,sans-serif;line-height:1.4;color:#1a1814}
