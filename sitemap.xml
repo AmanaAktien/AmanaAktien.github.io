@@ -1,123 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://amanaaktien.de/</loc>
-    <lastmod>2026-12-01</lastmod>
-    
-    
-  </url>
-
-  <url>
-    <loc>https://amanaaktien.de/beratung.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    
-    
-  </url>
-
-  <url>
-    <loc>https://amanaaktien.de/aktien-analysen.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    
-    
-  </url>
-
-  <url>
-    <loc>https://amanaaktien.de/watchlist.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    
-    
-  </url>
-
-  <url>
-    <loc>https://amanaaktien.de/blog.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    
-    
-  </url>
-
-  <url>
-    <loc>https://amanaaktien.de/halal-etf-liste.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    
-    
-  </url>
-
-  <url>
-    <loc>https://amanaaktien.de/halal-etfs.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    
-    
-  </url>
-
-  <url>
-    <loc>https://amanaaktien.de/halal-investieren-anfaenger.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    
-    
-  </url>
-
-  <url>
-    <loc>https://amanaaktien.de/aaoifi-standard-erklaert.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    
-    
-  </url>
-
-  <url>
-    <loc>https://amanaaktien.de/sukuk-erklaert.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    
-    
-  </url>
-
-  <url>
-    <loc>https://amanaaktien.de/ist-aktien-investieren-halal.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    
-    
-  </url>
-
-  <url>
-    <loc>https://amanaaktien.de/purification-erklaert.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    
-    
-  </url>
-
-  <url>
-    <loc>https://amanaaktien.de/ferrari-aktie-halal-oder-haram.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    
-    
-  </url>
-
-  <url>
-    <loc>https://amanaaktien.de/kimberly-clark-aktie-halal-oder-haram.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    
-    
-  </url>
-
-  <url>
-    <loc>https://amanaaktien.de/links.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    
-    
-  </url>
-
-  
-
-  
-
-  
-
-  <url><loc>https://amanaaktien.de/ueber-mich.html</loc></url>
-  <url><loc>https://amanaaktien.de/mitwirken.html</loc><lastmod>2026-12-01</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://amanaaktien.de/</loc></url>
+  <url><loc>https://amanaaktien.de/beratung.html</loc></url>
+  <url><loc>https://amanaaktien.de/aktien-analysen.html</loc></url>
+  <url><loc>https://amanaaktien.de/watchlist.html</loc></url>
+  <url><loc>https://amanaaktien.de/blog.html</loc></url>
+  <url><loc>https://amanaaktien.de/halal-etf-liste.html</loc></url>
+  <url><loc>https://amanaaktien.de/halal-etfs.html</loc></url>
+  <url><loc>https://amanaaktien.de/halal-investieren-anfaenger.html</loc></url>
+  <url><loc>https://amanaaktien.de/aaoifi-standard-erklaert.html</loc></url>
+  <url><loc>https://amanaaktien.de/sukuk-erklaert.html</loc></url>
+  <url><loc>https://amanaaktien.de/ist-aktien-investieren-halal.html</loc></url>
+  <url><loc>https://amanaaktien.de/purification-erklaert.html</loc></url>
+  <url><loc>https://amanaaktien.de/ferrari-aktie-halal-oder-haram.html</loc><image:image><image:loc>https://amanaaktien.de/images/analysen/ferrari.webp</image:loc></image:image></url>
+  <url><loc>https://amanaaktien.de/kimberly-clark-aktie-halal-oder-haram.html</loc><image:image><image:loc>https://amanaaktien.de/images/analysen/kimberly-clark.webp</image:loc></image:image></url>
+  <url><loc>https://amanaaktien.de/links.html</loc></url>
+  <url><loc>https://amanaaktien.de/ueber-mich.html</loc><image:image><image:loc>https://amanaaktien.de/youssef-chafi.webp</image:loc></image:image></url>
+  <url><loc>https://amanaaktien.de/mitwirken.html</loc></url>
   <url><loc>https://amanaaktien.de/rechner.html</loc></url>
-  
-<url><loc>https://amanaaktien.de/methodik.html</loc></url>
-<url><loc>https://amanaaktien.de/lexikon.html</loc></url>
-<url><loc>https://amanaaktien.de/vergleich.html</loc></url>
-<url><loc>https://amanaaktien.de/video-analysen.html</loc></url>
+  <url><loc>https://amanaaktien.de/methodik.html</loc></url>
+  <url><loc>https://amanaaktien.de/lexikon.html</loc></url>
+  <url><loc>https://amanaaktien.de/vergleich.html</loc></url>
+  <url><loc>https://amanaaktien.de/video-analysen.html</loc></url>
 </urlset>
