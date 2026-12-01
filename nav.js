@@ -7,7 +7,7 @@ const groups=[
  {label:'Halal ETFs',links:[['halal-etf-liste.html','ETF-Vergleich','Islamische ETFs und ETCs im Überblick'],['halal-etfs.html','ETF-Grundlagen','So funktionieren Halal ETFs'],['sukuk-erklaert.html','Sukuk','Islamische Anlageinstrumente verstehen']]},
  {label:'Finanzwissen',links:[['blog.html','Blog & Ratgeber','Artikel und Grundlagen'],['halal-investieren-anfaenger.html','Für Anfänger','Schritt für Schritt einsteigen'],['ist-aktien-investieren-halal.html','Ist Investieren halal?','Islamische Grundlagen'],['aaoifi-standard-erklaert.html','AAOIFI & Screening','Standards im Vergleich'],['purification-erklaert.html','Purification','Bereinigung verstehen']]},
  {label:'Rechner',links:[['rechner.html#purification','Purification-Rechner','Bereinigungsbetrag berechnen'],['rechner.html#zakat','Zakat-Rechner','Zakat-Beispielrechnung'],['rechner.html#sparplan','Sparplanrechner','Vermögensentwicklung simulieren']]},
- {label:'Amana Aktien',links:[['ueber-mich.html','Über mich','Youssef Chafi und seine Motivation'],['mitwirken.html','Mitwirken','Eigene Analysen und Artikel einreichen']]}
+ {label:'Amana Aktien',links:[['ueber-mich.html','Über mich','Youssef Chafi und seine Motivation'],['methodik.html','Analysemethodik','Quellen und redaktionelle Standards'],['mitwirken.html','Mitwirken','Eigene Analysen und Artikel einreichen']]}
 ];
 const page=location.pathname.split('/').pop()||'index.html';
 const isCurrent=href=>href.split('#')[0]===page && (!href.includes('#')||location.hash==='#'+href.split('#')[1]);

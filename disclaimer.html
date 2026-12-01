@@ -1,136 +1,4 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rechtliche Hinweise & Haftungsausschluss | Amana Aktien</title>
-<meta name="description" content="Rechtliche Hinweise und Haftungsausschluss von Amana Aktien – Alle Inhalte dienen nur der Bildung und Information.">
-<meta name="robots" content="noindex">
-
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --gold:#C9A84C;--gold-dim:rgba(201,168,76,.15);--gold-border:rgba(201,168,76,.25);
-  --bg:#0D0D0D;--surface:#141414;--surface2:#1A1A1A;
-  --text:#E8E4DC;--muted:#777;--border:rgba(255,255,255,.07)
-}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-a{text-decoration:none;color:inherit}
-
-/* ── NAV ── */
-nav{position:sticky;top:0;z-index:100;background:rgba(13,13,13,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--gold-border);padding:0 2rem}
-.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:62px}
-.nav-brand{display:flex;align-items:center;gap:.75rem}
-.nav-logo{width:36px;height:36px;border-radius:6px;background:var(--gold);display:grid;place-items:center;font-size:1.1rem}
-.brand-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700}
-.brand-sub{font-size:.52rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.btn-back{font-size:.75rem;color:var(--muted);border:1px solid var(--border);padding:.4rem .9rem;border-radius:4px;transition:all .2s}
-.btn-back:hover{color:var(--gold);border-color:var(--gold-border)}
-
-/* ── HERO ── */
-.hero{border-bottom:1px solid var(--border);padding:3.5rem 2rem 3rem;position:relative;overflow:hidden}
-.hero::before{
-  content:'';position:absolute;top:-60px;right:-80px;width:400px;height:400px;
-  background:radial-gradient(circle,rgba(201,168,76,.07) 0%,transparent 70%);
-  border-radius:50%;pointer-events:none
-}
-.hero-inner{max-width:860px;margin:0 auto}
-.hero-tag{display:inline-flex;align-items:center;gap:.4rem;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
-.hero-tag::before{content:'';display:block;width:20px;height:1px;background:var(--gold);opacity:.6}
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:700;color:#fff;line-height:1.2;margin-bottom:1rem}
-.hero-lead{font-size:.9rem;color:var(--muted);max-width:600px;line-height:1.85}
-.hero-meta{display:flex;gap:1.5rem;margin-top:1.5rem;flex-wrap:wrap}
-.hero-badge{display:flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;color:var(--gold);background:var(--gold-dim);border:1px solid var(--gold-border);padding:.35rem .75rem;border-radius:3px;letter-spacing:.06em}
-
-/* ── LAYOUT ── */
-.wrap{max-width:860px;margin:0 auto;padding:3rem 2rem 6rem}
-
-/* ── WARNING BOX ── */
-.warning-box{
-  background:linear-gradient(135deg,rgba(201,168,76,.08) 0%,rgba(201,168,76,.04) 100%);
-  border:1px solid var(--gold-border);border-left:3px solid var(--gold);
-  border-radius:6px;padding:1.5rem 1.75rem;margin-bottom:3rem;
-  display:flex;gap:1rem;align-items:flex-start
-}
-.warning-icon{font-size:1.5rem;flex-shrink:0;margin-top:.1rem}
-.warning-text h3{font-size:.85rem;font-weight:700;color:var(--gold);margin-bottom:.4rem;letter-spacing:.04em}
-.warning-text p{font-size:.82rem;color:#bbb;line-height:1.75}
-
-/* ── SECTION BLOCKS ── */
-.section{margin-bottom:2.75rem;padding-bottom:2.75rem;border-bottom:1px solid var(--border)}
-.section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
-
-.section-header{display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem}
-.section-num{
-  width:28px;height:28px;border-radius:4px;background:var(--gold-dim);
-  border:1px solid var(--gold-border);display:grid;place-items:center;
-  font-size:.62rem;font-weight:700;color:var(--gold);flex-shrink:0;letter-spacing:.05em
-}
-.section-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#fff}
-
-p{font-size:.86rem;color:#bbb;line-height:1.9;margin-bottom:.85rem}
-p:last-child{margin-bottom:0}
-
-/* ── LISTS ── */
-.check-list,.cross-list,.neutral-list{list-style:none;padding:0;margin:.5rem 0 1rem}
-.check-list li,.cross-list li,.neutral-list li{
-  display:flex;align-items:flex-start;gap:.6rem;
-  font-size:.83rem;color:#bbb;line-height:1.7;padding:.3rem 0;
-  border-bottom:1px solid var(--border)
-}
-.check-list li:last-child,.cross-list li:last-child,.neutral-list li:last-child{border-bottom:none}
-.icon-check{color:#4ade80;flex-shrink:0;font-style:normal;margin-top:.05rem}
-.icon-cross{color:#f87171;flex-shrink:0;font-style:normal;margin-top:.05rem}
-.icon-dot{color:var(--gold);flex-shrink:0;margin-top:.05rem}
-
-/* ── JURISDICTION TABLE ── */
-.juri-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-top:.5rem}
-@media(max-width:600px){.juri-grid{grid-template-columns:1fr}}
-.juri-card{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:1rem 1.1rem}
-.juri-flag{font-size:1.1rem;margin-bottom:.4rem}
-.juri-country{font-size:.72rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.35rem}
-.juri-text{font-size:.78rem;color:#888;line-height:1.65}
-
-/* ── CONTACT BOX ── */
-.contact-box{
-  background:var(--surface);border:1px solid var(--gold-border);border-radius:6px;
-  padding:1.5rem 1.75rem;display:flex;align-items:center;justify-content:space-between;
-  gap:1rem;flex-wrap:wrap;margin-top:1rem
-}
-.contact-info h4{font-size:.82rem;font-weight:700;color:#fff;margin-bottom:.25rem}
-.contact-info p{font-size:.78rem;color:var(--muted);margin:0}
-.contact-link{
-  display:inline-flex;align-items:center;gap:.5rem;
-  font-size:.75rem;font-weight:700;color:var(--gold);
-  border:1px solid var(--gold-border);padding:.55rem 1.1rem;border-radius:4px;
-  letter-spacing:.05em;transition:all .2s;flex-shrink:0
-}
-.contact-link:hover{background:var(--gold-dim)}
-
-/* ── FOOTER ── */
-footer{background:#080808;border-top:1px solid var(--border);padding:1.75rem 2rem;text-align:center}
-footer p{font-size:.68rem;color:#2a2a2a}
-footer a{color:var(--muted);transition:color .2s}
-footer a:hover{color:var(--gold)}
-</style>
-<style>
-:root{color-scheme:light;--gold:#A07830;--gold-dim:rgba(160,120,48,.09);--gold-border:rgba(160,120,48,.25);--bg:#F8F6F1;--surface:#fff;--surface2:#F0EDE6;--text:#1A1814;--muted:#59554d;--border:rgba(160,120,48,.22)}
-nav{background:rgba(248,246,241,.97)} .hero h1,.section-title,.contact-info h4{color:var(--text)} p,.warning-text p{color:#444} .section p a{color:var(--gold);text-decoration:underline} footer{background:var(--surface)} footer p{color:var(--muted)} #cb{background:#F8F6F1;box-shadow:0 -8px 32px rgba(0,0,0,.12)} #cb-text{color:#444} #cb-text a,#cb-reopen{color:#805b20} #cb-decline{background:#F0EDE6;color:#1A1814;border:1px solid var(--border)!important} #cb-reopen{background:#fff} @media(max-width:480px){nav,.hero,.wrap{padding-left:1rem;padding-right:1rem}.btn-back{font-size:.68rem}.warning-box{padding:1rem}}
-</style><link rel="stylesheet" href="site-light.css">
-<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
-</head>
-<body>
-
-<nav>
-  <div class="nav-inner">
-    <a href="index.html" class="nav-brand">
-      <img src="logo.svg" alt="Amana Aktien + ETFs – Halal Investieren" width="200" height="60" style="object-fit:contain">
-    </a>
-    <a href="index.html" class="btn-back">← Zurück zur Startseite</a>
-  </div>
-</nav>
+<!doctype html><html lang="de" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Haftungsausschluss | Amana Aktien</title><meta name="description" content="Rechtliche Informationen zu Amana Aktien."><meta name="robots" content="noindex, follow"><link rel="canonical" href="https://amanaaktien.de/disclaimer.html"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="site-light.css"><style>body{margin:0;background:#f8f6f1;font:16px/1.7 system-ui,sans-serif}h1,h2{font-family:Georgia,serif}</style></head><body><div id="site-nav"><nav class="aa-static-nav" aria-label="Hauptnavigation"><a href="index.html">Startseite</a><a href="aktien-analysen.html">Halal Aktien</a><a href="halal-etf-liste.html">Halal ETFs</a><a href="blog.html">Finanzwissen</a><a href="rechner.html">Rechner</a><a href="methodik.html">Analysemethodik</a><a href="mitwirken.html">Mitwirken</a><a href="beratung.html">Bildungsgespräch</a></nav></div><script src="nav.js"></script><main class="aa-legal">
 
 <!-- HERO -->
 <section class="hero">
@@ -146,7 +14,7 @@ nav{background:rgba(248,246,241,.97)} .hero h1,.section-title,.contact-info h4{c
   </div>
 </section>
 
-<main class="wrap"><div class="warning-box"><div class="warning-text"><h3>Wichtiger Risikohinweis</h3><p>Keine individuelle Anlageberatung. Geldanlagen können bis zum Totalverlust führen. Eine Halal-Einstufung ist keine religiöse Zertifizierung.</p></div></div><section class="section"><div class="section-header"><div class="section-num">01</div><h2 class="section-title">Zweck der Inhalte</h2></div><p>Amana Aktien vermittelt Wissen über islamkonformes Investieren, Aktien, ETFs und weitere Finanzinstrumente. Die Veröffentlichungen auf dieser Website und den zugehörigen Kanälen dienen der allgemeinen Information und finanziellen Bildung. Analysen und Bewertungen geben die jeweilige Einschätzung zum angegebenen Zeitpunkt wieder.</p></section>
+<div><div class="warning-box"><div class="warning-text"><h3>Wichtiger Risikohinweis</h3><p>Keine individuelle Anlageberatung. Geldanlagen können bis zum Totalverlust führen. Eine Halal-Einstufung ist keine religiöse Zertifizierung.</p></div></div><section class="section"><div class="section-header"><div class="section-num">01</div><h2 class="section-title">Zweck der Inhalte</h2></div><p>Amana Aktien vermittelt Wissen über islamkonformes Investieren, Aktien, ETFs und weitere Finanzinstrumente. Die Veröffentlichungen auf dieser Website und den zugehörigen Kanälen dienen der allgemeinen Information und finanziellen Bildung. Analysen und Bewertungen geben die jeweilige Einschätzung zum angegebenen Zeitpunkt wieder.</p></section>
 <section class="section"><div class="section-header"><div class="section-num">02</div><h2 class="section-title">Keine individuelle Anlageberatung</h2></div><p>Die Inhalte berücksichtigen weder deine persönlichen Vermögensverhältnisse noch deine Anlageziele, Kenntnisse oder Risikotragfähigkeit. Sie sind keine persönliche Anlageempfehlung und kein Auftrag oder Aufruf zum Kauf, Verkauf oder Halten von Finanzinstrumenten. Auch die angebotenen Bildungsgespräche sollen allgemeine Zusammenhänge erläutern und keine individuelle Anlageberatung, Anlagevermittlung, Vermögensverwaltung, Rechts- oder Steuerberatung ersetzen.</p></section>
 <section class="section"><div class="section-header"><div class="section-num">03</div><h2 class="section-title">Risiken der Geldanlage</h2></div><p>Investitionen in Aktien, ETFs, Sukuk und andere Finanzinstrumente können zu erheblichen Verlusten bis hin zum vollständigen Verlust des eingesetzten Kapitals führen. Dazu zählen insbesondere Kurs-, Währungs-, Liquiditäts- und Emittentenrisiken. Vergangene Wertentwicklungen sind kein verlässlicher Maßstab für zukünftige Ergebnisse. Prognosen, Kursziele und Beispielrechnungen beruhen auf Annahmen und sind keine Renditeversprechen.</p></section>
 <section class="section"><div class="section-header"><div class="section-num">04</div><h2 class="section-title">Halal-Bewertungen und AAOIFI</h2></div><p>Unsere Halal-Screenings orientieren sich an den jeweils dargestellten Kriterien, insbesondere den Standards der AAOIFI. Sie beruhen auf den verfügbaren Unternehmens- und Finanzdaten sowie deren eigener Auswertung. Eine Einstufung als halal ist weder eine Fatwa noch eine offizielle Scharia-Zertifizierung oder Garantie der dauerhaften Scharia-Konformität. Andere Gelehrte und Screening-Methoden können zu abweichenden Ergebnissen gelangen. Geschäftsmodelle, Kennzahlen und Fondszusammensetzungen können sich ändern. Auch Angaben zur Purification sind methoden- und datenabhängig. Prüfe den aktuellen Status eigenständig und wende dich bei religiösen Fragen an qualifizierte islamische Gelehrte.</p></section>
@@ -154,42 +22,6 @@ nav{background:rgba(248,246,241,.97)} .hero h1,.section-title,.contact-info h4{c
 <section class="section"><div class="section-header"><div class="section-num">06</div><h2 class="section-title">Interessenkonflikte und Werbung</h2></div><p>Bei besprochenen Finanzinstrumenten können eigene Positionen oder wirtschaftliche Interessen der Beteiligten bestehen. Relevante Interessenkonflikte sind bei der jeweiligen Veröffentlichung entsprechend den geltenden Vorgaben offenzulegen. Als Werbung oder Affiliate-Links gekennzeichnete Verweise können bei Nutzung zu einer Vergütung führen. Die Nennung eines Unternehmens oder Produkts bedeutet keine Billigung durch dessen Anbieter oder durch eine Aufsichtsbehörde.</p></section>
 <section class="section"><div class="section-header"><div class="section-num">07</div><h2 class="section-title">Eigenverantwortliche Entscheidungen</h2></div><p>Triff Anlageentscheidungen nicht allein anhand unserer Inhalte. Prüfe die Originalunterlagen, Kosten, Risiken und die Eignung eines Finanzprodukts für deine persönliche Situation. Ziehe bei Bedarf einen entsprechend qualifizierten und zugelassenen Berater hinzu. Das Angebot richtet sich in erster Linie an deutschsprachige Interessierte in Deutschland.</p></section>
 <section class="section"><div class="section-header"><div class="section-num">08</div><h2 class="section-title">Haftung</h2></div><p>Für Schäden gelten die gesetzlichen Haftungsvorschriften. Soweit rechtlich zulässig, wird keine Haftung für Verluste übernommen, die allein aus eigenverantwortlichen Anlageentscheidungen auf Grundlage allgemeiner Informationen entstehen. Unberührt bleiben insbesondere die Haftung für Vorsatz und grobe Fahrlässigkeit, Schäden aus der Verletzung von Leben, Körper oder Gesundheit sowie sonstige zwingende gesetzliche Haftungstatbestände. Gesetzliche Ansprüche werden durch diese Hinweise nicht eingeschränkt.</p></section>
-<section class="section"><div class="section-header"><div class="section-num">09</div><h2 class="section-title">Kontakt und Korrekturen</h2></div><p>Hinweise auf mögliche Fehler oder veraltete Angaben kannst du uns gerne per E-Mail mitteilen: <a href="mailto:amanaaktien@outlook.de">amanaaktien@outlook.de</a>.</p></section></main>
+<section class="section"><div class="section-header"><div class="section-num">09</div><h2 class="section-title">Kontakt und Korrekturen</h2></div><p>Hinweise auf mögliche Fehler oder veraltete Angaben kannst du uns gerne per E-Mail mitteilen: <a href="mailto:amanaaktien@outlook.de">amanaaktien@outlook.de</a>.</p></section></div>
 
-<footer>
-  <p>© 2026 Amana Aktien – Youssef Chafi · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="disclaimer.html">Haftungsausschluss</a></p>
-</footer>
-
-<!-- Cookie Banner -->
-<style>
-#cb{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:rgba(13,13,13,.97);border-top:1px solid rgba(201,168,76,.3);backdrop-filter:blur(12px);padding:1.1rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1.25rem;flex-wrap:wrap;font-family:'DM Sans',sans-serif;box-shadow:0 -8px 32px rgba(0,0,0,.6);transition:transform .4s ease}
-#cb.hidden{transform:translateY(100%)}
-#cb-text{font-size:.8rem;color:#999;max-width:580px;line-height:1.6}
-#cb-text a{color:#C9A84C;border-bottom:1px solid rgba(201,168,76,.3)}
-#cb-btns{display:flex;gap:.65rem;flex-shrink:0}
-#cb-btns button{font-family:'DM Sans',sans-serif;font-size:.76rem;font-weight:700;border:none;border-radius:4px;padding:.55rem 1.1rem;cursor:pointer;transition:opacity .15s;letter-spacing:.03em}
-#cb-btns button:hover{opacity:.85}
-#cb-accept{background:#C9A84C;color:#0D0D0D}
-#cb-decline{background:rgba(255,255,255,.08);color:#E8E4DC;border:1px solid rgba(255,255,255,.12)!important}
-#cb-reopen{position:fixed;bottom:1.25rem;right:1.25rem;z-index:9998;background:rgba(13,13,13,.9);border:1px solid rgba(201,168,76,.3);color:#C9A84C;font-size:.7rem;font-weight:700;padding:.45rem .85rem;border-radius:20px;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:.05em;display:none;transition:border-color .2s}
-#cb-reopen:hover{border-color:#C9A84C}
-</style>
-<div id="cb" role="dialog" aria-label="Cookie-Einstellungen">
-  <p id="cb-text">☪ Diese Website nutzt externe Inhalte (YouTube, Google Fonts) und Affiliate-Links. Bei Ablehnung bleiben YouTube-Videos inaktiv. <a href="datenschutz.html">Datenschutzerklärung</a></p>
-  <div id="cb-btns"><button id="cb-decline">Ablehnen</button><button id="cb-accept">Alles akzeptieren</button></div>
-</div>
-<button id="cb-reopen" aria-label="Datenschutzeinstellungen öffnen">🔒 Datenschutz</button>
-<script>
-(function(){
-  var bar=document.getElementById('cb'),reopen=document.getElementById('cb-reopen'),KEY='aa_consent';
-  var saved=localStorage.getItem(KEY);
-  if(saved){bar.classList.add('hidden');reopen.style.display='block';}
-  document.getElementById('cb-accept').onclick=function(){localStorage.setItem(KEY,'accepted');bar.classList.add('hidden');reopen.style.display='block';};
-  document.getElementById('cb-decline').onclick=function(){localStorage.setItem(KEY,'declined');bar.classList.add('hidden');reopen.style.display='block';};
-  reopen.onclick=function(){localStorage.removeItem(KEY);bar.classList.remove('hidden');reopen.style.display='none';};
-})();
-</script>
-
-<style>#cb{background:rgba(248,246,241,.98);box-shadow:0 -8px 32px rgba(0,0,0,.12)}#cb-text{color:#444}#cb-text a,#cb-reopen{color:#805b20}#cb-decline{background:#F0EDE6;color:#1A1814;border:1px solid var(--border)!important}#cb-reopen{background:#fff}</style>
-</body>
-</html>
+</main><footer class="aa-footer"><div class="aa-footer-inner"><a href="index.html"><img src="logo.svg" width="200" height="60" alt="Amana Aktien + ETFs"></a><div><a href="aktien-analysen.html">Aktienanalysen</a> · <a href="halal-etf-liste.html">Halal ETFs</a> · <a href="blog.html">Finanzwissen</a> · <a href="methodik.html">Analysemethodik</a> · <a href="mitwirken.html">Mitwirken</a></div><div><a href="https://www.youtube.com/@AmanaAktien">YouTube</a> · <a href="https://www.instagram.com/amanaaktien/">Instagram</a> · <a href="https://www.tiktok.com/@amana_aktien">TikTok</a> · <a href="mailto:amanaaktien@outlook.de">Kontakt</a></div><div><a href="ueber-mich.html">Über mich</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="disclaimer.html">Haftungsausschluss</a></div><p>© Amana Aktien · Allgemeine Finanzbildung, keine individuelle Anlageberatung. Kapitalverluste bis zum Totalverlust sind möglich. Halal-Screenings sind keine religiöse Zertifizierung.</p></div></footer></body></html>
