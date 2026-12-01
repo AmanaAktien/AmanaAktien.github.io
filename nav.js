@@ -49,7 +49,7 @@
       padding:0 2rem;
     }
     .aa-nav-inner {
-      max-width:1100px; margin:0 auto;
+      max-width:1250px; margin:0 auto;
       display:flex; align-items:center; justify-content:space-between;
       height:62px; gap:1rem;
     }
@@ -111,14 +111,14 @@
       position:fixed; top:62px; left:0; right:0; bottom:0;
       background:var(--bg);
       display:flex; flex-direction:column;
-      align-items:center; justify-content:center; gap:2rem;
+      align-items:center; justify-content:flex-start; gap:clamp(.65rem,3vh,1.6rem); overflow-y:auto; padding:1.5rem 1rem;
       opacity:0; pointer-events:none;
       transition:opacity .3s; z-index:199;
     }
     .aa-mobile-nav.open { opacity:1; pointer-events:all; }
     .aa-mobile-nav a {
       font-family:'Playfair Display', serif;
-      font-size:1.6rem; color:var(--text);
+      font-size:clamp(1.05rem,3vh,1.6rem); color:var(--text);
       text-decoration:none;
     }
     .aa-mobile-nav a.aa-mobile-premium {
@@ -129,7 +129,7 @@
       font-size:1.2rem;
       font-weight:700;
     }
-    @media (max-width:980px) {
+    @media (max-width:1120px) {
       .aa-nav-links { display:none !important; }
       .aa-hamburger { display:flex !important; }
     }
@@ -161,6 +161,7 @@
         <li><a href="halal-etf-liste.html" ${isActive('halal-etf-liste.html')}>Halal ETFs</a></li>
         <li><a href="blog.html" ${isActive('blog.html')}>Blog</a></li>
         <li><a href="ueber-mich.html" ${isActive('ueber-mich.html')}>Über mich</a></li>
+        <li><a href="mitwirken.html" ${isActive('mitwirken.html')}>Mitwirken</a></li>
         <li><a href="beratung.html" ${isActive('beratung.html')} class="aa-nav-premium">💬 Beratung buchen</a></li>
       </ul>
       <div class="aa-nav-right">
@@ -177,6 +178,7 @@
     <a href="halal-etf-liste.html">Halal ETFs</a>
     <a href="blog.html">Blog</a>
     <a href="ueber-mich.html">Über mich</a>
+    <a href="mitwirken.html">Mitwirken</a>
     <a href="beratung.html" class="aa-mobile-premium">💬 Beratung buchen</a>
   </div>`;
 

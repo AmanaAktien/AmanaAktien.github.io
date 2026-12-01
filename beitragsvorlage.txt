@@ -1,0 +1,24 @@
+AMANA AKTIEN – VORLAGE FÜR DEINEN GASTBEITRAG
+
+1. Titel und Thema:
+2. Autor (gewünschter Anzeigename) und kurze freiwillige Vorstellung:
+3. Datum der Recherche:
+4. Kurzfassung (3–5 Sätze):
+5. Haupttext:
+   Bei Aktienanalysen: Unternehmen, ISIN/Ticker, Geschäftsmodell,
+   Finanzkennzahlen, Chancen und Risiken, eigene Einschätzung.
+   Bei Halal-Screenings: verwendeter Standard und Version,
+   Berichtszeitraum, Quellen, Berechnung der relevanten Quoten,
+   Ergebnis und offene Fragen. Keine religiöse Zertifizierung behaupten.
+   Bei ETFs: Index, ISIN, Kosten, Anlagekonzept, Risiken und Screening.
+6. Fazit und Grenzen der Analyse:
+7. Quellen (Links, Dokumenttitel, Datum, Seitenzahl):
+8. Interessenkonflikte (eigene Positionen, Vergütungen, Beziehungen):
+9. Erklärung: Ich habe den Text selbst erstellt, fremde Inhalte
+   gekennzeichnet und besitze die Rechte an beigefügten Materialien.
+   Ich bin mit einer redaktionellen Prüfung einverstanden.
+   Veröffentlichung und Namensnennung werden separat abgestimmt.
+
+Sende den Beitrag als Word-Datei, PDF, Markdown oder E-Mail-Text an
+amanaaktien@outlook.de. Bei Tabellen gerne zusätzlich Excel/CSV.
+Betreff: Gastbeitrag – [Thema]

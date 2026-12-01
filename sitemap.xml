@@ -2,130 +2,131 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>
-    <loc>https://amanaaktien.de</loc>
+    <loc>https://amanaaktien.de/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://amanaaktien.deberatung.html</loc>
+    <loc>https://amanaaktien.de/beratung.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://amanaaktien.deaktien-analysen.html</loc>
+    <loc>https://amanaaktien.de/aktien-analysen.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
 
   <url>
-    <loc>https://amanaaktien.dewatchlist.html</loc>
+    <loc>https://amanaaktien.de/watchlist.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://amanaaktien.deblog.html</loc>
+    <loc>https://amanaaktien.de/blog.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://amanaaktien.dehalal-etf-liste.html</loc>
+    <loc>https://amanaaktien.de/halal-etf-liste.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://amanaaktien.dehalal-etfs.html</loc>
+    <loc>https://amanaaktien.de/halal-etfs.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
-    <loc>https://amanaaktien.dehalal-investieren-anfaenger.html</loc>
+    <loc>https://amanaaktien.de/halal-investieren-anfaenger.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://amanaaktien.deaaoifi-standard-erklaert.html</loc>
+    <loc>https://amanaaktien.de/aaoifi-standard-erklaert.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://amanaaktien.desukuk-erklaert.html</loc>
+    <loc>https://amanaaktien.de/sukuk-erklaert.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://amanaaktien.deist-aktien-investieren-halal.html</loc>
+    <loc>https://amanaaktien.de/ist-aktien-investieren-halal.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://amanaaktien.depurification-erklaert.html</loc>
+    <loc>https://amanaaktien.de/purification-erklaert.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://amanaaktien.deferrari-aktie-halal-oder-haram.html</loc>
+    <loc>https://amanaaktien.de/ferrari-aktie-halal-oder-haram.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
-    <loc>https://amanaaktien.dekimberly-clark-aktie-halal-oder-haram.html</loc>
+    <loc>https://amanaaktien.de/kimberly-clark-aktie-halal-oder-haram.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
-    <loc>https://amanaaktien.delinks.html</loc>
+    <loc>https://amanaaktien.de/links.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://amanaaktien.dedisclaimer.html</loc>
+    <loc>https://amanaaktien.de/disclaimer.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
 
   <url>
-    <loc>https://amanaaktien.deimpressum.html</loc>
+    <loc>https://amanaaktien.de/impressum.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
 
   <url>
-    <loc>https://amanaaktien.dedatenschutz.html</loc>
+    <loc>https://amanaaktien.de/datenschutz.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
 
-  <url><loc>https://amanaaktien.github.io/ueber-mich.html</loc></url>
+  <url><loc>https://amanaaktien.de/ueber-mich.html</loc></url>
+  <url><loc>https://amanaaktien.de/mitwirken.html</loc><lastmod>2026-12-01</lastmod></url>
 </urlset>
