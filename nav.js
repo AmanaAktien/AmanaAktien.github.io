@@ -1,202 +1,81 @@
-/* ════════════════════════════════════════════════════════════════
-   AMANA AKTIEN – nav.js  (Etappe 1: Navigation & Analytics)
-   ════════════════════════════════════════════════════════════════ */
-
-(function () {
-  'use strict';
-
-  // Analytics disabled until a separate, tested opt-in is available.
-  document.documentElement.setAttribute('data-theme', 'light');
-
-  /* ── Styles ───────────────────────────────────────────────── */
-  const style = document.createElement('style');
-  style.textContent = `
-    :root, [data-theme="light"] {
-      --bg:#F8F6F1; --bg2:#FFFFFF; --bg3:#F0EDE6;
-      --text:#1A1814; --text2:#444; --muted:#888;
-      --border:rgba(160,120,48,.25);
-      --gold:#A07830; --gold-glow:rgba(160,120,48,.1);
-      --nav-bg:rgba(248,246,241,.97);
-    }
-    body {
-      background:var(--bg) !important;
-      color:var(--text) !important;
-      transition:background .25s ease, color .25s ease;
-    }
-    #aa-nav {
-      position:sticky; top:0; z-index:200;
-      background:var(--nav-bg);
-      backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
-      border-bottom:1px solid var(--border);
-      padding:0 2rem;
-    }
-    .aa-nav-inner {
-      max-width:1250px; margin:0 auto;
-      display:flex; align-items:center; justify-content:space-between;
-      height:62px; gap:1rem;
-    }
-    .aa-nav-brand { display:flex; align-items:center; gap:.75rem; text-decoration:none; }
-    .aa-nav-logo {
-      width:36px; height:36px; border-radius:6px;
-      background:var(--gold); display:grid; place-items:center;
-      font-size:1.1rem; color:#fff;
-    }
-    .aa-brand-title {
-      font-family:'Playfair Display', serif;
-      font-size:1.05rem; font-weight:700; color:var(--text);
-    }
-    .aa-brand-sub {
-      font-size:.5rem; font-weight:700; letter-spacing:.22em;
-      text-transform:uppercase; color:var(--gold);
-    }
-    .aa-nav-links {
-      display:flex; align-items:center; gap:.25rem;
-      list-style:none; margin:0; padding:0;
-    }
-    .aa-nav-links a {
-      font-family:'DM Sans', sans-serif;
-      font-size:.8rem; font-weight:600;
-      padding:.45rem .6rem; border-radius:4px;
-      color:var(--muted); text-decoration:none;
-      transition:color .2s, background .2s;
-      white-space:nowrap;
-    }
-    .aa-nav-links a:hover { color:var(--text); background:var(--gold-glow); }
-    .aa-nav-links a.aa-nav-active { color:var(--gold); background:var(--gold-glow); }
-    .aa-nav-links a.aa-nav-premium {
-      background:var(--gold);
-      color:#0D0D0D;
-      font-weight:700;
-      padding:.5rem 1rem;
-    }
-    .aa-nav-links a.aa-nav-premium:hover {
-      opacity:.9;
-      background:var(--gold);
-    }
-    .aa-nav-right { display:flex; align-items:center; gap:.5rem; }
-    .aa-hamburger {
-      display:none; flex-direction:column; gap:5px;
-      background:none; border:1px solid var(--border);
-      border-radius:4px; padding:8px;
-      cursor:pointer; width:38px; height:38px;
-      align-items:center; justify-content:center;
-    }
-    .aa-hamburger span {
-      display:block; width:18px; height:1.5px;
-      background:var(--text); border-radius:2px;
-      transition:all .3s;
-    }
-    .aa-hamburger.open span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
-    .aa-hamburger.open span:nth-child(2) { opacity:0; }
-    .aa-hamburger.open span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
-    .aa-mobile-nav {
-      position:fixed; top:62px; left:0; right:0; bottom:0;
-      background:var(--bg);
-      display:flex; flex-direction:column;
-      align-items:center; justify-content:flex-start; gap:clamp(.5rem,2vh,1.2rem); overflow-y:auto; padding:1.5rem 1rem;
-      opacity:0; pointer-events:none;
-      transition:opacity .3s; z-index:199;
-    }
-    .aa-mobile-nav.open { opacity:1; pointer-events:all; }
-    .aa-mobile-nav a {
-      font-family:'Playfair Display', serif;
-      font-size:clamp(1.05rem,3vh,1.6rem); color:var(--text);
-      text-decoration:none;
-    }
-    .aa-mobile-nav a.aa-mobile-premium {
-      background:var(--gold);
-      color:#0D0D0D;
-      padding:.8rem 2rem;
-      border-radius:6px;
-      font-size:1.2rem;
-      font-weight:700;
-    }
-    @media (max-width:1200px) {
-      .aa-nav-links { display:none !important; }
-      .aa-hamburger { display:flex !important; }
-    }
-    @media (max-width:480px) {
-      #aa-nav { padding:0 1rem; }
-    }
-  `;
-  document.head.appendChild(style);
-
-  /* ── Active-Link Erkennung ── */
-  const page = window.location.pathname.split('/').pop() || 'index.html';
-  const isActive = (href) => page === href ? 'class="aa-nav-active"' : '';
-
-  /* ── HTML zusammenbauen ── */
-
-  const navHTML = `
-  <nav id="aa-nav" aria-label="Hauptnavigation">
-    <div class="aa-nav-inner">
-      <a href="index.html" class="aa-nav-brand">
-        <div class="aa-nav-logo">☪</div>
-        <div>
-          <div class="aa-brand-title">Amana Aktien</div>
-          <div class="aa-brand-sub">Halal Investieren</div>
-        </div>
-      </a>
-      <ul class="aa-nav-links" role="list">
-        <li><a href="aktien-analysen.html" ${isActive('aktien-analysen.html')}>Halal Aktienanalysen</a></li>
-        <li><a href="watchlist.html" ${isActive('watchlist.html')}>📋 Watchlist</a></li>
-        <li><a href="halal-etf-liste.html" ${isActive('halal-etf-liste.html')}>Halal ETFs</a></li>
-        <li><a href="blog.html" ${isActive('blog.html')}>Blog</a></li>
-        <li><a href="ueber-mich.html" ${isActive('ueber-mich.html')}>Über mich</a></li>
-        <li><a href="mitwirken.html" ${isActive('mitwirken.html')}>Mitwirken</a></li>
-        <li><a href="rechner.html" ${isActive('rechner.html')}>Rechner</a></li>
-        <li><a href="beratung.html" class="aa-nav-premium${page === 'beratung.html' ? ' aa-nav-active' : ''}">Bildungsgespräch</a></li>
-      </ul>
-      <div class="aa-nav-right">
-        <button class="aa-hamburger" id="aa-hamburgerBtn" aria-label="Menü">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </nav>
-  <div class="aa-mobile-nav" id="aa-mobileNav">
-    <a href="index.html">Startseite</a>
-    <a href="aktien-analysen.html">Halal Aktienanalysen</a>
-    <a href="watchlist.html">📋 Watchlist</a>
-    <a href="halal-etf-liste.html">Halal ETFs</a>
-    <a href="blog.html">Blog</a>
-    <a href="ueber-mich.html">Über mich</a>
-    <a href="mitwirken.html">Mitwirken</a>
-    <a href="rechner.html">Rechner</a>
-    <a href="beratung.html" class="aa-mobile-premium">Bildungsgespräch</a>
-  </div>`;
-
-  /* ── Nav einfügen + Events ── */
-  function injectNav() {
-    const placeholder = document.getElementById('site-nav');
-    if (placeholder) {
-      placeholder.outerHTML = navHTML;
-    } else {
-      document.body.insertAdjacentHTML('afterbegin', navHTML);
-    }
-
-
-    const btn = document.getElementById('aa-hamburgerBtn');
-    const mob = document.getElementById('aa-mobileNav');
-    if (btn && mob) {
-      btn.addEventListener('click', () => {
-        const open = mob.classList.toggle('open');
-        btn.classList.toggle('open', open);
-        document.body.style.overflow = open ? 'hidden' : '';
-      });
-      mob.querySelectorAll('a').forEach(a => {
-        a.addEventListener('click', () => {
-          mob.classList.remove('open');
-          btn.classList.remove('open');
-          document.body.style.overflow = '';
-        });
-      });
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', injectNav);
-  } else {
-    injectNav();
-  }
+/* Amana Aktien – gemeinsame Hauptnavigation */
+(function(){
+'use strict';
+document.documentElement.setAttribute('data-theme','light');
+const groups=[
+ {label:'Halal Aktien',links:[['aktien-analysen.html','Aktienanalysen','Unternehmen und Halal-Screenings'],['watchlist.html','Aktien-Watchlist','Aktien und Kennzahlen entdecken'],['suche.html','Aktien suchen','Unternehmen und Analysen finden']]},
+ {label:'Halal ETFs',links:[['halal-etf-liste.html','ETF-Vergleich','Islamische ETFs und ETCs im Überblick'],['halal-etfs.html','ETF-Grundlagen','So funktionieren Halal ETFs'],['sukuk-erklaert.html','Sukuk','Islamische Anlageinstrumente verstehen']]},
+ {label:'Finanzwissen',links:[['blog.html','Blog & Ratgeber','Artikel und Grundlagen'],['halal-investieren-anfaenger.html','Für Anfänger','Schritt für Schritt einsteigen'],['ist-aktien-investieren-halal.html','Ist Investieren halal?','Islamische Grundlagen'],['aaoifi-standard-erklaert.html','AAOIFI & Screening','Standards im Vergleich'],['purification-erklaert.html','Purification','Bereinigung verstehen']]},
+ {label:'Rechner',links:[['rechner.html#purification','Purification-Rechner','Bereinigungsbetrag berechnen'],['rechner.html#zakat','Zakat-Rechner','Zakat-Beispielrechnung'],['rechner.html#sparplan','Sparplanrechner','Vermögensentwicklung simulieren']]},
+ {label:'Amana Aktien',links:[['ueber-mich.html','Über mich','Youssef Chafi und seine Motivation'],['mitwirken.html','Mitwirken','Eigene Analysen und Artikel einreichen']]}
+];
+const page=location.pathname.split('/').pop()||'index.html';
+const isCurrent=href=>href.split('#')[0]===page && (!href.includes('#')||location.hash==='#'+href.split('#')[1]);
+const style=document.createElement('style');
+style.textContent=`
+:root,[data-theme="light"]{--bg:#F8F6F1;--bg2:#fff;--bg3:#F0EDE6;--text:#1A1814;--text2:#444;--muted:#888;--border:rgba(160,120,48,.25);--gold:#A07830;--gold-glow:rgba(160,120,48,.1);--nav-bg:#fff}
+body{background:var(--bg)!important;color:var(--text)!important}
+#aa-nav,#aa-nav *{box-sizing:border-box}
+#aa-nav{position:sticky;top:0;z-index:500;background:#fff;border-bottom:1px solid #e6dece;padding:0 24px;font-family:'DM Sans',system-ui,sans-serif;line-height:1.4;color:#1a1814}
+#aa-nav .aa-nav-inner{max-width:1360px;margin:auto;display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:24px}
+#aa-nav a{text-decoration:none}
+#aa-nav .aa-nav-brand{display:flex;align-items:center;gap:10px;flex-shrink:0;color:#1a1814}
+#aa-nav .aa-nav-logo{width:42px;height:42px;display:grid;place-items:center;background:#a07830;color:#fff;border-radius:8px;font-size:23px}
+#aa-nav .aa-brand-title{font:700 22px/1.15 'Playfair Display',Georgia,serif;white-space:nowrap}
+#aa-nav .aa-brand-sub{font-size:10px;font-weight:700;letter-spacing:.16em;color:#805b20;text-transform:uppercase;margin-top:3px}
+#aa-nav .aa-nav-links{display:flex;align-items:stretch;gap:4px;list-style:none;padding:0;margin:0;min-height:76px}
+#aa-nav .aa-nav-group{position:relative;display:flex;align-items:stretch;margin:0;padding:0}
+#aa-nav .aa-group-btn{font:600 16px/1.4 'DM Sans',system-ui,sans-serif;display:flex;align-items:center;gap:8px;padding:0 13px;border:0;border-bottom:3px solid transparent;background:transparent;color:#27241f;cursor:pointer;white-space:nowrap}
+#aa-nav .aa-chevron{width:8px;height:8px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg);margin-top:-4px;transition:transform .15s}
+#aa-nav .aa-nav-group.open>.aa-group-btn,#aa-nav .aa-group-btn:hover,#aa-nav .aa-group-btn:focus-visible,#aa-nav .aa-group-btn.aa-nav-active{color:#805b20;background:#f8f4eb;border-bottom-color:#a07830}
+#aa-nav .aa-nav-group.open .aa-chevron{transform:rotate(225deg);margin-top:4px}
+#aa-nav .aa-dropdown{display:none;position:absolute;top:100%;left:0;min-width:290px;max-width:360px;background:#fff;border:1px solid #e6dece;border-top:3px solid #a07830;border-radius:0 0 10px 10px;box-shadow:0 12px 30px #2921121a;padding:8px;list-style:none;margin:0}
+#aa-nav .aa-nav-group.open>.aa-dropdown{display:block}
+#aa-nav .aa-nav-group:last-child>.aa-dropdown{left:auto;right:0}
+#aa-nav .aa-dropdown li{margin:0;padding:0}
+#aa-nav .aa-dropdown a{display:block;padding:11px 13px;border-radius:6px;color:#27241f;font-size:15px;white-space:normal}
+#aa-nav .aa-dropdown a strong{display:block;font-weight:650;font-size:16px}
+#aa-nav .aa-dropdown a small{display:block;font-size:12px;color:#625b50;margin-top:3px;line-height:1.45}
+#aa-nav .aa-dropdown a:hover,#aa-nav .aa-dropdown a:focus-visible,#aa-nav .aa-dropdown a[aria-current="page"]{background:#f4ecdb;color:#805b20}
+#aa-nav .aa-nav-right{display:flex;gap:12px;align-items:center;flex-shrink:0}
+#aa-nav .aa-nav-cta{font-size:15px;font-weight:700;padding:10px 15px;border-radius:7px;background:#805b20;color:white;white-space:nowrap;transition:background .15s}
+#aa-nav .aa-nav-cta:hover{background:#604318;color:white}
+#aa-nav .aa-search{display:grid;place-items:center;color:#27241f;width:36px;height:36px;border-radius:6px}
+#aa-nav .aa-search:hover{color:#805b20;background:#f4ecdb}
+#aa-nav .aa-hamburger{display:none;cursor:pointer;background:#fff;border:1px solid #d9cdb7;border-radius:6px;color:#27241f;padding:9px;font-size:20px;line-height:1}
+#aa-nav :focus-visible{outline:2px solid #805b20;outline-offset:3px}
+#aa-mobileNav{position:absolute;top:100%;left:0;right:0;max-height:calc(100dvh - 76px);overflow:auto;background:white;border-bottom:1px solid #e6dece;box-shadow:0 12px 24px #29211215;padding:12px 20px 24px;font-family:'DM Sans',system-ui,sans-serif}
+#aa-mobileNav[hidden]{display:none!important}
+#aa-mobileNav details{margin:0;border:0;border-bottom:1px solid #e6dece;border-radius:0;background:white;padding:0}
+#aa-mobileNav summary{font-size:18px;font-weight:650;color:#27241f;cursor:pointer;padding:15px 4px;list-style:none;display:flex;align-items:center;justify-content:space-between}
+#aa-mobileNav summary::-webkit-details-marker{display:none}
+#aa-mobileNav summary::after{content:'+';color:#805b20;font-size:22px}
+#aa-mobileNav details[open] summary::after{content:'−'}
+#aa-mobileNav a{display:block;font-size:16px;color:#27241f;padding:11px 12px;border-radius:5px;text-decoration:none}
+#aa-mobileNav a small{display:block;font-size:12px;color:#625b50}
+#aa-mobileNav a:hover,#aa-mobileNav a[aria-current="page"]{background:#f4ecdb;color:#805b20}
+#aa-mobileNav .aa-nav-cta{margin-top:12px;color:white;text-align:center}
+@media(min-width:1101px){#aa-mobileNav{display:none!important}}
+@media(max-width:1100px){#aa-nav .aa-nav-links,#aa-nav .aa-desktop-cta{display:none}#aa-nav .aa-hamburger{display:block}#aa-nav .aa-nav-inner{min-height:68px}#aa-mobileNav{max-height:calc(100dvh - 68px)}}
+@media(min-width:1101px) and (max-width:1250px){#aa-nav{padding:0 16px}#aa-nav .aa-nav-inner{gap:12px}#aa-nav .aa-group-btn{padding:0 8px;font-size:15px}#aa-nav .aa-brand-title{font-size:19px}#aa-nav .aa-nav-cta{font-size:14px;padding:9px 10px}}
+@media(max-width:480px){#aa-nav{padding:0 14px}#aa-nav .aa-brand-title{font-size:20px}#aa-nav .aa-nav-inner{gap:8px}#aa-nav .aa-nav-right{gap:6px}}
+`;
+document.head.appendChild(style);
+const link=([href,label,desc])=>`<a href="${href}"${isCurrent(href)?' aria-current="page"':''}><strong>${label}</strong><small>${desc}</small></a>`;
+const navHTML=`<nav id="aa-nav" aria-label="Hauptnavigation"><div class="aa-nav-inner"><a href="index.html" class="aa-nav-brand"><div class="aa-nav-logo" aria-hidden="true">☪</div><div><div class="aa-brand-title">Amana Aktien</div><div class="aa-brand-sub">Halal Investieren</div></div></a><ul class="aa-nav-links">${groups.map((g,i)=>`<li class="aa-nav-group"><button type="button" class="aa-group-btn${g.links.some(x=>x[0].split('#')[0]===page)?' aa-nav-active':''}" aria-expanded="false" aria-controls="aa-drop-${i}">${g.label}<span class="aa-chevron" aria-hidden="true"></span></button><ul id="aa-drop-${i}" class="aa-dropdown">${g.links.map(x=>'<li>'+link(x)+'</li>').join('')}</ul></li>`).join('')}</ul><div class="aa-nav-right"><a class="aa-search" href="suche.html" aria-label="Suche"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a><a href="beratung.html" class="aa-nav-cta aa-desktop-cta"${page==='beratung.html'?' aria-current="page"':''}>Bildungsgespräch</a><button type="button" class="aa-hamburger" id="aa-hamburgerBtn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="aa-mobileNav">☰</button></div></div><div id="aa-mobileNav" hidden><a href="index.html">Startseite</a>${groups.map(g=>`<details${g.links.some(x=>x[0].split('#')[0]===page)?' open':''}><summary>${g.label}</summary>${g.links.map(link).join('')}</details>`).join('')}<a href="beratung.html" class="aa-nav-cta">Bildungsgespräch</a></div></nav>`;
+function injectNav(){
+if(document.getElementById('aa-nav'))return;
+const placeholder=document.getElementById('site-nav');if(placeholder)placeholder.outerHTML=navHTML;else document.body.insertAdjacentHTML('afterbegin',navHTML);
+const nav=document.getElementById('aa-nav'),nodes=[...nav.querySelectorAll('.aa-nav-group')],mobile=document.getElementById('aa-mobileNav'),toggle=document.getElementById('aa-hamburgerBtn');
+const close=el=>{el.classList.remove('open');el.querySelector('button').setAttribute('aria-expanded','false')};
+const open=el=>{nodes.forEach(n=>{if(n!==el)close(n)});el.classList.add('open');el.querySelector('button').setAttribute('aria-expanded','true')};
+const closeAll=()=>nodes.forEach(close);
+function mobileState(state){mobile.hidden=!state;toggle.setAttribute('aria-expanded',String(state));toggle.setAttribute('aria-label',state?'Menü schließen':'Menü öffnen');toggle.textContent=state?'×':'☰'}
+nodes.forEach(el=>{const btn=el.querySelector('button');el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open(el)});el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!el.contains(document.activeElement))close(el)});btn.addEventListener('click',e=>{if(e.detail!==0&&matchMedia('(hover:hover) and (pointer:fine)').matches){open(el);return}el.classList.contains('open')?close(el):open(el)});btn.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();open(el);el.querySelector('.aa-dropdown a').focus()}});el.addEventListener('focusout',e=>{if(!el.contains(e.relatedTarget))close(el)})});
+toggle.addEventListener('click',()=>mobileState(mobile.hidden));mobile.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileState(false)));
+document.addEventListener('pointerdown',e=>{if(!nav.contains(e.target)){closeAll();mobileState(false)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const active=nodes.find(n=>n.classList.contains('open'));closeAll();if(active)active.querySelector('button').focus();if(!mobile.hidden){mobileState(false);toggle.focus()}}});
+matchMedia('(min-width:1101px)').addEventListener('change',()=>{mobileState(false);closeAll()});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',injectNav);else injectNav();
 })();
