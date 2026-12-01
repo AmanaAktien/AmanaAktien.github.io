@@ -14,8 +14,8 @@
 <meta property="og:url" content="https://amanaaktien.de/watchlist.html">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
 <style>
 :root,[data-theme="light"]{
   --bg:#F8F6F1;--bg2:#FFFFFF;--bg3:#F0EDE6;
@@ -120,7 +120,7 @@ footer a:hover{color:var(--gold)}
 <body>
 
 <!-- NAV -->
-<div id="site-nav"></div><script src="nav.js"></script>
+<div id="site-nav"><nav class="aa-static-nav" aria-label="Hauptnavigation"><a href="index.html">Startseite</a><a href="aktien-analysen.html">Halal Aktien</a><a href="halal-etf-liste.html">Halal ETFs</a><a href="blog.html">Finanzwissen</a><a href="rechner.html">Rechner</a><a href="methodik.html">Analysemethodik</a><a href="mitwirken.html">Mitwirken</a><a href="beratung.html">Bildungsgespräch</a></nav></div><script src="nav.js"></script>
 
 <!-- HERO -->
 <section class="page-hero">
@@ -168,7 +168,7 @@ footer a:hover{color:var(--gold)}
 </div>
 
 <!-- TABLE -->
-<div class="table-wrap">
+<div class="aa-sources"><label><input id="aa-favorites-only" type="checkbox"> Nur meine gespeicherten Aktien anzeigen</label><p>Deine Favoriten werden ausschließlich in diesem Browser gespeichert. Keine Online-Synchronisierung.</p></div><div class="table-wrap">
   <table id="mainTable">
     <thead>
       <tr>
@@ -178,7 +178,7 @@ footer a:hover{color:var(--gold)}
         <th data-col="mkcap">Marktkapitalisierung</th>
         <th data-col="div">Dividende %</th>
         <th data-col="kgv">KGV</th>
-        <th data-col="kursziel">Historisches Kursziel</th>
+        <th data-col="kursziel">Historisches Kursziel*</th>
         <th data-col="rendite">Historisches Potenzial %</th>
         <th data-col="schulden">Schuldenquote %</th>
         <th data-col="sparplan">Sparplan</th>
@@ -194,15 +194,12 @@ footer a:hover{color:var(--gold)}
 </div>
 
 <!-- DISCLAIMER -->
-<div class="disclaimer">
+<div class="disclaimer"><p><strong>* Datenstand nicht durchgängig dokumentiert:</strong> Kennzahlen, Kursziele und Sparplanangaben sind historische, nicht unabhängig nachgeprüfte Angaben. Kein aktuelles Halal-Screening. <a href="methodik.html">Analysemethodik</a>.</p>
   ⚠️ <strong>Keine Anlageberatung.</strong> Diese Watchlist dient ausschließlich der Information und Bildung. Sie stellt keine Empfehlung zum Kauf oder Verkauf von Wertpapieren dar. Bitte führe eigene Recherchen durch und wende dich bei Bedarf an einen zugelassenen Finanzberater.
 </div>
 
 <!-- FOOTER -->
-<footer>
-  <p>© 2026 Amana Aktien – Youssef Chafi · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="disclaimer.html">Haftungsausschluss</a></p>
-  <p style="margin-top:.5rem">⚠️ Keine Anlageberatung. Alle Inhalte dienen der Information und Bildung.</p>
-</footer>
+<footer class="aa-footer"><div class="aa-footer-inner"><a href="index.html"><img src="logo.svg" width="200" height="60" alt="Amana Aktien + ETFs"></a><div><a href="aktien-analysen.html">Aktienanalysen</a> · <a href="halal-etf-liste.html">Halal ETFs</a> · <a href="blog.html">Finanzwissen</a> · <a href="methodik.html">Analysemethodik</a> · <a href="mitwirken.html">Mitwirken</a></div><div><a href="https://www.youtube.com/@AmanaAktien">YouTube</a> · <a href="https://www.instagram.com/amanaaktien/">Instagram</a> · <a href="https://www.tiktok.com/@amana_aktien">TikTok</a> · <a href="mailto:amanaaktien@outlook.de">Kontakt</a></div><div><a href="ueber-mich.html">Über mich</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="disclaimer.html">Haftungsausschluss</a></div><p>© Amana Aktien · Allgemeine Finanzbildung, keine individuelle Anlageberatung. Kapitalverluste bis zum Totalverlust sind möglich. Halal-Screenings sind keine religiöse Zertifizierung.</p></div></footer>
 
 <script>
 // ── DATA ──
@@ -428,5 +425,5 @@ document.getElementById('resetBtn').addEventListener('click',()=>{
 render();
 </script>
 <script>document.addEventListener('DOMContentLoaded',()=>{const q=new URLSearchParams(location.search).get('q');if(q){const e=document.getElementById('searchInput');e.value=q;e.dispatchEvent(new Event('input',{bubbles:true}));}});</script>
-</body>
+<script src="favorites.js" defer></script></body>
 </html>
