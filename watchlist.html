@@ -426,5 +426,6 @@ document.getElementById('resetBtn').addEventListener('click',()=>{
 
 render();
 </script>
+<script>document.addEventListener('DOMContentLoaded',()=>{const q=new URLSearchParams(location.search).get('q');if(q){const e=document.getElementById('searchInput');e.value=q;e.dispatchEvent(new Event('input',{bubbles:true}));}});</script>
 </body>
 </html>
