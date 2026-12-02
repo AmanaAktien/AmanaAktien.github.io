@@ -16,3 +16,6 @@ Offizielle Dokumentation:
 https://developers.google.com/search/docs/appearance/video?hl=de
 https://developers.google.com/search/docs/appearance/structured-data/video
 https://developers.google.com/search/docs/crawling-indexing/sitemaps/video-sitemaps
+
+## Generator
+Die vier Video-Unterseiten sind vorläufig noindex. Originaldaten in `data/videos.json` ergänzen, passende sichtbare Watch Page und VideoObject erstellen und erst nach Prüfung `verified: true` setzen. `python3 scripts/generate_video_sitemap.py` ausführen und die erzeugte XML gemeinsam committen. Erst dann in Search Console einreichen. Bei null verifizierten Videos wird bewusst keine leere Sitemap publiziert.

@@ -1,0 +1,27 @@
+name: Video sitemap validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'video-*.html'
+      - 'data/videos.json'
+      - 'scripts/generate_video_sitemap.py'
+      - '.github/workflows/video-sitemap.yml'
+      - 'video-sitemap.xml'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 scripts/generate_video_sitemap.py
+          if [ -n "$(git status --porcelain -- video-sitemap.xml)" ]; then
+            echo "Commit the generated video-sitemap.xml with verified video pages."
+            exit 1
+          fi

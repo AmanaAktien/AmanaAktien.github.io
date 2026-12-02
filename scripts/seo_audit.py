@@ -13,6 +13,12 @@ class Document(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.titles = []
         self.h1 = 0
+        self.main_count = 0
+        self.lang = ''
+        self.viewport = False
+        self.duplicate_ids = set()
+        self.labels = set()
+        self.controls = []
         self.meta = {}
         self.canon = []
         self.links = []
@@ -24,7 +30,19 @@ class Document(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = {k: v or "" for k, v in attrs}
         if a.get("id"):
+            if a["id"] in self.ids:
+                self.duplicate_ids.add(a["id"])
             self.ids.add(a["id"])
+        if tag == "html":
+            self.lang = a.get("lang","")
+        if tag == "main":
+            self.main_count += 1
+        if tag == "meta" and a.get("name","").lower() == "viewport":
+            self.viewport = bool(a.get("content"))
+        if tag == "label" and a.get("for"):
+            self.labels.add(a["for"])
+        if tag in ("input","select","textarea") and a.get("type","") not in ("hidden","submit","button","reset"):
+            self.controls.append((a.get("id",""),bool(a.get("aria-label") or a.get("aria-labelledby") or a.get("title"))))
         if tag == "h1":
             self.h1 += 1
         if tag == "title" or (tag == "script" and a.get("type","").lower() == "application/ld+json"):
@@ -93,6 +111,17 @@ def main():
                 report("warning",name,f"Expected one H1, found {d.h1}")
             if not d.jsonld:
                 report("warning",name,"No JSON-LD found")
+        if not d.lang:
+            report("warning",name,"Missing document language")
+        if not d.viewport:
+            report("warning",name,"Missing viewport")
+        if d.main_count != 1:
+            report("warning",name,f"Expected one main landmark, found {d.main_count}")
+        for duplicate in sorted(d.duplicate_ids):
+            report("warning",name,"Duplicate HTML id: "+duplicate)
+        for control, labelled in d.controls:
+            if not labelled and control not in d.labels:
+                report("warning",name,"Form control without explicit label (check implicit labels): "+(control or "(no id)"))
         if d.missing_alt:
             report("warning",name,f"{d.missing_alt} images without alt attribute")
         for raw in d.jsonld:
