@@ -54,12 +54,19 @@
     "note": "Cash und Wertpapiere knapp 600 Mio. USD laut Video; verzinsliche Schuldenquote 2 %. Ohne absolute Schulden und übereinstimmenden Stichtag keine Net-Cash- oder EV-Berechnung."
   },
   "Adobe": {
-    "date": "18.10.2026 (Videostand)",
-    "source": "Historische Vergleichsanalyse Adobe, Globus Medical und Workday.",
-    "pe": "10 (Gewinnbasis nicht eindeutig)",
-    "yield": "Keine Dividende laut Video",
-    "margin": "Nettomarge 28,05 %",
-    "note": "Verzinsliche Schulden 6,7 Mrd. und Cash/Wertpapiere 5,6 Mrd. laut Video. Währung und gemeinsame Periode nicht eindeutig dokumentiert."
+    "date": "02.12.2026 (Kurs); Bilanz 28.08.2026",
+    "source": "ChartMill-Auszug des Nutzers, Adobe Q3 10-Q und Guidance; eigene Rechnung",
+    "shares": "389,2 Mio. (18.09.2026)",
+    "price": "221,667 USD",
+    "cap": "86,27 Mrd. USD",
+    "cash": "0,724 Mrd. USD Net Debt",
+    "ev": "87,00 Mrd. USD",
+    "pe": "FY2026e GAAP 12,22 / Non-GAAP 9,06",
+    "yield": "0 %",
+    "isin": "US00724F1012",
+    "margin": "FY2025 GAAP EBIT-Marge 36,6 %",
+    "fcf": "10,592 Mrd. USD TTM",
+    "note": "Ausführliche Berechnung und externe Halal-Einstufung siehe Adobe Aktienanalyse 2026."
   },
   "Workday": {
     "date": "18.10.2026 (Videostand)",
