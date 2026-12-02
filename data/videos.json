@@ -21,58 +21,79 @@
   },
   {
     "page": "video-deckers.html",
-    "id": null,
-    "verified": false,
+    "id": "cxIMg3CqPiM",
+    "verified": true,
     "title": "Deckers Aktie: HOKA, UGG und Halal-Check",
     "originalDate": "2026-03-31",
-    "category": "Aktien"
+    "category": "Aktien",
+    "description": "Die Analyse untersucht die beiden zentralen Premiummarken HOKA und UGG, ihre Profitabilität und die damalige Bewertung im Vergleich zu Nike, Adidas und Birkenstock.",
+    "uploadDate": "2026-03-31",
+    "thumbnailUrl": "https://i.ytimg.com/vi/cxIMg3CqPiM/hqdefault.jpg"
   },
   {
     "page": "video-adobe-globus-workday.html",
-    "id": null,
-    "verified": false,
+    "id": "R7cO4z8X7uM",
+    "verified": true,
     "title": "Adobe, Globus Medical und Workday: 3 Aktien im Vergleich",
     "originalDate": "2026-10-18",
-    "category": "Aktien"
+    "category": "Aktien",
+    "description": "Drei Unternehmen aus Software und Medizintechnik werden anhand von Geschäftsmodell, Bilanz, Profitabilität und historischen Bewertungsmultiples verglichen.",
+    "uploadDate": "2026-10-18",
+    "thumbnailUrl": "https://i.ytimg.com/vi/R7cO4z8X7uM/hqdefault.jpg"
   },
   {
     "page": "video-tyler-technologies.html",
-    "id": null,
-    "verified": false,
+    "id": "wYeIbVQ_bIQ",
+    "verified": true,
     "title": "Tyler Technologies Aktie: Software, Bewertung und Halal",
     "originalDate": "2026-10-11",
-    "category": "Aktien"
+    "category": "Aktien",
+    "description": "Die Videoanalyse betrachtet Behörden-Software, wiederkehrende Umsätze, KI-Risiken und den damaligen Kursrückgang von rund 50 %.",
+    "uploadDate": "2026-10-11",
+    "thumbnailUrl": "https://i.ytimg.com/vi/wYeIbVQ_bIQ/hqdefault.jpg"
   },
   {
     "page": "video-globus-medical.html",
-    "id": null,
-    "verified": false,
+    "id": "tIfoEA5v-zM",
+    "verified": true,
     "title": "Globus Medical Aktie: Medizintechnik und Halal-Check",
     "originalDate": "2026-10-09",
-    "category": "Aktien"
+    "category": "Aktien",
+    "description": "Die Einzelanalyse untersucht Implantate, Operationsroboter und die Qualität des Unternehmens im Vergleich zu anderen Medizintechnik-Anbietern.",
+    "uploadDate": "2026-10-09",
+    "thumbnailUrl": "https://i.ytimg.com/vi/tIfoEA5v-zM/hqdefault.jpg"
   },
   {
     "page": "video-altersvorsorgedepot-2027.html",
-    "id": null,
-    "verified": false,
+    "id": "ivXXzvNhsYo",
+    "verified": true,
     "title": "Altersvorsorgedepot 2027: Halal-Prüfung und Förderung",
     "originalDate": "2026-10-08",
-    "category": "Finanzwissen"
+    "category": "Finanzwissen",
+    "description": "Das Video erklärt die im Oktober 2026 dargestellte Reform der privaten Altersvorsorge, Förderbeispiele und die Auswahl möglicher islamkonformer Fonds. Die folgenden Angaben dokumentieren den damaligen Videostand und sind keine aktuelle Rechtsprüfung.",
+    "uploadDate": "2026-10-08",
+    "thumbnailUrl": "https://i.ytimg.com/vi/ivXXzvNhsYo/hqdefault.jpg"
   },
   {
     "page": "video-copart.html",
-    "id": null,
-    "verified": false,
+    "id": "sl3MMMZzx5g",
+    "verified": true,
     "title": "Copart Aktie: Burggraben, ACV und AAOIFI-Check",
     "originalDate": "2026-10-03",
-    "category": "Aktien"
+    "category": "Aktien",
+    "description": "Die Analyse untersucht das Auktionsgeschäft für Unfallfahrzeuge, den damaligen Kursrückgang, sinkende Margen und die angekündigte ACV-Übernahme.",
+    "uploadDate": "2026-10-03",
+    "thumbnailUrl": "https://i.ytimg.com/vi/sl3MMMZzx5g/hqdefault.jpg"
   },
   {
     "page": "video-igda-purification.html",
-    "id": null,
-    "verified": false,
+    "id": "c4ccYzB5E54",
+    "verified": true,
     "title": "IGDA ETF: Purification bei thesaurierenden Halal ETFs",
     "originalDate": "2026-09-27",
-    "category": "ETFs"
+    "category": "ETFs",
+    "description": "Die Analyse erklärt den Invesco Dow Jones Islamic Global Developed Markets UCITS ETF und die Bereinigung reinvestierter Erträge mithilfe des im Video beschriebenen Invesco-Rechners.",
+    "uploadDate": "2026-09-27",
+    "thumbnailUrl": "https://i.ytimg.com/vi/c4ccYzB5E54/hqdefault.jpg"
   }
 ]

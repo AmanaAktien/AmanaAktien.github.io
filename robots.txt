@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://amanaaktien.de/sitemap.xml
+Sitemap: https://amanaaktien.de/video-sitemap.xml

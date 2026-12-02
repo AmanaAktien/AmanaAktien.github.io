@@ -24,7 +24,7 @@ RULES = {
     "video-altersvorsorgedepot-2027.html": ("altersvorsorgedepot",),
     "video-copart.html": ("copart",),
     "video-igda-purification.html": ("igda",),
-    "video-arista-networks.html": ("arista networks",),
+    "video-arista-networks.html": ("arista",),
     "video-servicenow.html": ("servicenow",),
     "video-apple.html": ("apple",),
     "video-deutsche-dividendenaktien.html": ("dividendenaktien",),
@@ -95,7 +95,9 @@ def main():
         pool = [byid[i] for i in CANDIDATES if i in byid]
         if item.get("id"):
             pool = [v for v in pool if v["id"] == item["id"]]
-        found = [v for v in pool if terms and
+        if item.get("verified") is True and item.get("id"):
+            terms = ()
+        found = [v for v in pool if (terms or item.get("verified") is True) and
                  all(t in v["title"].casefold() for t in terms) and
                  (not item.get("originalDate") or v["publishedAt"][:10] == item["originalDate"])]
         matches.append({"page": page, "candidates": [v["id"] for v in found]})

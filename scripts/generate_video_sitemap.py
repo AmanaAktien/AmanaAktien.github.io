@@ -41,7 +41,7 @@ def generate():
         p.feed(raw)
         if p.canon!=[BASE+path] or {"none","noindex"} & set(p.robots):raise ValueError("Watch page is not indexable: "+path)
         date=datetime.fromisoformat(item["uploadDate"].replace("Z","+00:00"))
-        if date.tzinfo is None:raise ValueError("Upload date needs timezone")
+        if date.tzinfo is None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}",item["uploadDate"]):raise ValueError("Timestamp needs timezone; date-only is permitted")
         video_id=item["id"]
         if not re.fullmatch(r"[A-Za-z0-9_-]{11}",video_id):raise ValueError("Invalid video id")
         player="https://www.youtube-nocookie.com/embed/"+video_id
