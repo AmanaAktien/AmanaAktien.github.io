@@ -1,0 +1,22 @@
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Submit changed URLs after live deployment
+        env:
+          BEFORE: ${{ github.event.before }}
+          SUBMIT_ALL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: python3 scripts/indexnow.py
