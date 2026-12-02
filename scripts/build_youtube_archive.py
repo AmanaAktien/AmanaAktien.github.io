@@ -58,6 +58,29 @@ def chapters(desc,id):
             for x in parts:n=n*60+x
             items.append(f'<li><a href="https://www.youtube.com/watch?v={id}&amp;t={n}s">{e(t)} – {e(label)}</a></li>')
     return '<h2>Kapitel aus der Originalbeschreibung</h2><ol>'+''.join(items)+'</ol>' if items else ''
+
+def editorial_context(v):
+    """Company-specific qualitative research, separate from video claims.
+    Match explicit names in titles only; avoid guessing ambiguous teaser videos."""
+    catalog=json.loads((ROOT/"data/company-research.json").read_text(encoding="utf-8"))
+    title=re.sub(r"#\S+", "", v["title"]).casefold()
+    matches=[r for r in catalog if re.search(r["pattern"],title,re.I)]
+    # Competitor mentions in teasers cannot establish which company is analyzed.
+    if re.search(r"\b(besser als|billiger als|schlägt|besiegt|vergiss)\b",title) and len(matches)<=1:
+        matches=[]
+    if len(matches)==1:
+        r=matches[0]
+        body=f'<section class="aa-research-context"><h2>{e(r["name"])}: fundamentale Einordnung</h2><p>Eigenständiger qualitativer Research-Kontext, keine Zusammenfassung des gesprochenen Videos. Die Zuordnung beruht auf dem ausdrücklich genannten Namen. Aktuelle Unternehmensberichte und Kurse wurden nicht geprüft.</p>'
+        for heading,key in [("Geschäftsmodell","business"),("Burggraben und Grenzen","moat"),("Wettbewerbsumfeld","peers"),("Wachstumschancen","opportunity"),("Schwächen und Risiken","risk"),("Operative Kennzahlen und Kapitalallokation","watch")]:
+            body+=f'<h3>{heading}</h3><p>{e(r[key])}</p>'
+        body+='<h3>Bewertung und Kaufwürdigkeit</h3><p>Ein Kaufurteil setzt einen aktuellen Kurs, normalisierte Gewinne oder Free Cashflows je Aktie, realistische Wachstumsannahmen und eine angemessene Sicherheitsmarge voraus. Ohne diese Daten ist die Aktie derzeit nicht ausreichend bewertbar. Ein Kursrückgang allein ist kein Kaufsignal.</p><h3>Halal-Check</h3><p>Geschäftsfelder, nicht zulässige Nebenerträge, verzinsliche Schulden und Anlagen müssen nach dem gewählten Standard anhand aktueller Berichte geprüft werden. Keine bestätigte aktuelle Freigabe.</p>'
+        if r["related"] and (ROOT/r["related"]).is_file():
+            body+=f'<p><a href="{e(r["related"])}">Vertiefende Analyse zu {e(r["name"])} lesen →</a></p>'
+        return body+'</section>'
+    if v["category"]=="ETFs":
+        return '<section class="aa-research-context"><h2>Fondsanalyse: Entscheidungskriterien</h2><h3>Index und Anlageuniversum</h3><p>Vor der Auswahl ist die konkrete Anteilsklasse über ISIN und Factsheet zu identifizieren. Der Index bestimmt Länder, Branchen und Ausschlüsse; ein islamischer Name allein belegt keine bestimmte Screening-Methodik.</p><h3>Kosten und Risiken</h3><p>TER, Tracking-Differenz, Handelskosten, Fondsgröße, Währung und Konzentration getrennt beurteilen. Historische Renditen sind keine Prognose.</p><h3>Purification und Eignung</h3><p>Prüfen, ob der Fonds selbst bereinigt und welche Dokumentation der Anbieter liefert. Ohne aktuelle Unterlagen ist keine abschließende Eignungsaussage möglich.</p><p><a href="halal-etfs.html">ETF-Grundlagen</a> · <a href="purification-erklaert.html">Purification</a></p></section>'
+    return '<section class="aa-research-context"><h2>Redaktionelle Einordnung und Prüfstatus</h2><p>Der Titel und die öffentliche Beschreibung allein erlauben keine verlässliche vollständige Wiedergabe der Videoaussagen. Konkrete Unternehmen, Zahlen, Nachrichtenereignisse und religiöse Urteile werden erst nach eindeutiger Identifikation und Prüfung ergänzt. Die folgenden Fragen dienen der eigenen Recherche.</p></section>'
+
 def main():
     inv=json.loads((ROOT/"youtube-inventory/inventory.json").read_text(encoding="utf-8"))
     data=json.loads((ROOT/"data/videos.json").read_text(encoding="utf-8"))
@@ -92,6 +115,7 @@ def main():
         body=f'<p><a href="youtube-archiv.html">← Alle Videos</a></p><p class="aa-archive-tag">{e(c)} · automatisch thematisch zugeordnet</p><h1>{e(title)}</h1><p>Veröffentlicht: <time datetime="{e(v["publishedAt"])}">{e(v["publishedAt"][:10])}</time> · {stamp(v["seconds"])}</p>{player}<p><a href="{watch}">Originalvideo auf YouTube ansehen →</a></p><p class="aa-video-notice">Automatisch erstellter Videosteckbrief aus öffentlichen YouTube-Daten. Keine vollständige Transkriptanalyse, keine aktuelle Nachrichtenmeldung oder Halal-Freigabe.</p><h2>Originalbeschreibung des Videos</h2>'
         body+=f'<div class="aa-original-description">{e(desc)}</div>' if desc.strip() else '<p>Für dieses Video ist keine Beschreibung hinterlegt. Die Aussagen sind nur im Originalvideo verfügbar.</p>'
         body+=chapters(desc,id)
+        body+=editorial_context(v)
         body+='<h2>Prüffragen und weiterführende Tipps</h2><p>Allgemeine redaktionelle Prüfhilfe, keine Wiedergabe konkreter Videoaussagen.</p><ul>'+''.join(f'<li>{e(x)}</li>' for x in CHECKS[c])+'</ul>'
         body+='<h2>Weitere Videos zum Thema</h2><ul>'+''.join(f'<li><a href="{e(x["path"])}">{e(x["title"])}</a></li>' for x in related)+'</ul><p><a href="methodik.html">Analysemethodik</a> · <a href="aaoifi-standard-erklaert.html">AAOIFI</a> · <a href="purification-erklaert.html">Purification</a></p>'
         # Avoid mass indexing thin, unreviewed pages. Reviewed articles remain indexable.
