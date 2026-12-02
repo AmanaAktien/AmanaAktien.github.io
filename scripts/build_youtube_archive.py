@@ -1,0 +1,119 @@
+"""Build a static, searchable channel archive from public YouTube metadata.
+Never present an inferred topic or a generic review checklist as a transcript."""
+import html
+import json
+import re
+from pathlib import Path
+from urllib.parse import urlsplit
+from collections import Counter
+from datetime import datetime
+from generate_sitemap import ROOT, BASE, generate
+
+CATEGORIES = [
+    ("News & Markt", r"\b(news|nachrichten|crash|marktupdate|börsencrash|fed|ezb|zinsen|quartalszahlen|earnings|inflation)\b"),
+    ("Reminder & Mindset", r"\b(reminder|ermahnung|sabr|geduld|mindset|motivation|disziplin|inspiration|salam aleikum|angst|panik)\b"),
+    ("ETFs", r"\b(etfs?|msci|igda|iswd|isus|ucits|sparplan)\b"),
+    ("Finanzwissen & Tipps", r"\b(tipps?|anfänger|strategie|portfolio|purification|bereinigung|aaoifi|zakat|sukuk|altersvorsorge\w*|diversifikation|riba|haram|was ist|wie funktioniert)\b"),
+    ("Aktienanalysen", r"\b(aktien?|aktienanalyse|dividenden\w*|bewertung|halal-check|unterbewertet\w*|unternehmen|rendite)\b"),
+]
+CHECKS = {
+    "Aktienanalysen": ["Geschäftsmodell und Umsatzquellen anhand des Geschäftsberichts prüfen.", "Bewertung, Verschuldung, Profitabilität und Risiken mit aktuellen Zahlen beurteilen.", "Halal-Screening nach der gewählten Methodik neu durchführen."],
+    "ETFs": ["Indexmethodik, Fondsunterlagen, Kosten und Replikationsart prüfen.", "Länder- und Sektorengewichtung sowie Konzentrationsrisiken vergleichen.", "Aktuelle Scharia-Kriterien und gegebenenfalls Bereinigungsvorgaben des Fondsanbieters prüfen."],
+    "News & Markt": ["Veröffentlichungsdatum beachten und die ursprüngliche Nachricht im Primärmaterial suchen.", "Prüfen, welche Informationen seit Veröffentlichung hinzugekommen sind.", "Kurzfristige Kursbewegungen nicht mit einer langfristigen Anlageentscheidung gleichsetzen."],
+    "Reminder & Mindset": ["Die Aussage im vollständigen Video einordnen.", "Eigene Ziele, Risikotragfähigkeit und Anlagehorizont reflektieren.", "Keine Kaufentscheidung allein aufgrund eines motivierenden Kurzvideos treffen."],
+    "Finanzwissen & Tipps": ["Begriffe und Annahmen im vollständigen Video nachvollziehen.", "Die genannten Regeln anhand aktueller Quellen und der eigenen Situation prüfen.", "Finanzielle und religiöse Einzelfragen gegebenenfalls fachkundig klären."],
+    "Weitere Videos": ["Das vollständige Video ansehen und die Aussage im Kontext prüfen.", "Bei Finanzinformationen den Datenstand und die Originalquellen beachten."],
+}
+def e(s): return html.escape(str(s), quote=True)
+def cat(v):
+    # Title takes precedence over hashtags or boilerplate in descriptions.
+    t=v["title"].casefold()
+    return next((name for name,pattern in CATEGORIES if re.search(pattern,t)), "Weitere Videos")
+def clean(s): return " ".join(str(s).split())
+def valid_thumb(s):
+    if not isinstance(s,str): return False
+    u=urlsplit(s)
+    return u.scheme=="https" and u.hostname in {"i.ytimg.com","img.youtube.com"} and not u.username and not u.password
+def duration(s):
+    m=re.fullmatch(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?",s or "")
+    if not m:return None
+    h,mn,sec=(int(x or 0) for x in m.groups())
+    return h*3600+mn*60+sec
+def stamp(n):
+    if n is None:return "Länge nicht angegeben"
+    return f"{n//3600}:{n//60%60:02}:{n%60:02}" if n>=3600 else f"{n//60}:{n%60:02}"
+def layout(title,desc,path,body,robots="index, follow"):
+    return f'''<!doctype html><html lang="de" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{BASE}{path}"><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="site-light.css"><link rel="stylesheet" href="video-library.css"><link rel="stylesheet" href="youtube-archive.css"><script src="video-consent.js" defer></script></head><body><div id="site-nav"><nav aria-label="Hauptnavigation" class="aa-static-nav"><a href="index.html">Startseite</a> <a href="video-analysen.html">Videoanalysen</a> <a href="aktien-analysen.html">Aktienanalysen</a> <a href="halal-etf-liste.html">Halal ETFs</a> <a href="blog.html">Finanzwissen</a></nav></div><script src="nav.js"></script><main class="aa-archive">{body}</main><footer class="aa-footer"><div class="aa-footer-inner"><a href="video-analysen.html">Videoanalysen</a> · <a href="methodik.html">Methodik</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="disclaimer.html">Haftungsausschluss</a><p>Amana Aktien · Allgemeine Finanzbildung, keine Anlageberatung.</p></div></footer></body></html>'''
+def schema(obj):
+    return '<script type="application/ld+json">'+json.dumps(obj,ensure_ascii=False).replace("<",r"\u003c")+'</script>'
+def chapters(desc,id):
+    items=[]
+    for line in desc.splitlines():
+        m=re.match(r"^\s*(\d{1,2}:\d{2}(?::\d{2})?)\s*[-–—]?\s+(.+)$",line)
+        if m:
+            t,label=m.groups()
+            parts=list(map(int,t.split(":")))
+            if any(x>=60 for x in parts[1:]):continue
+            n=0
+            for x in parts:n=n*60+x
+            items.append(f'<li><a href="https://www.youtube.com/watch?v={id}&amp;t={n}s">{e(t)} – {e(label)}</a></li>')
+    return '<h2>Kapitel aus der Originalbeschreibung</h2><ol>'+''.join(items)+'</ol>' if items else ''
+def main():
+    inv=json.loads((ROOT/"youtube-inventory/inventory.json").read_text(encoding="utf-8"))
+    data=json.loads((ROOT/"data/videos.json").read_text(encoding="utf-8"))
+    editorial={v["id"]:v["page"] for v in data if v.get("id") and (ROOT/v["page"]).is_file()}
+    videos=inv["videos"]
+    if not videos:raise ValueError("Empty inventory; refusing archive update")
+    valid=[]
+    seen=set()
+    for v in videos:
+        id=v["id"]
+        if not re.fullmatch(r"[A-Za-z0-9_-]{11}",id) or id in seen:raise ValueError("Invalid or duplicate video ID")
+        seen.add(id)
+        v["category"]=cat(v)
+        v["seconds"]=duration(v.get("duration"))
+        v["path"]=editorial.get(id,"youtube-"+id+".html")
+        if not valid_thumb(v.get("thumbnailUrl")):v["thumbnailUrl"]=None
+        valid.append(v)
+    # Generate only dedicated metadata pages, preserving all authored pages.
+    expected=set()
+    for v in valid:
+        if v["id"] in editorial:continue
+        id,title,desc,c,path=v["id"],v["title"],v["description"],v["category"],v["path"]
+        expected.add(path)
+        watch=f"https://www.youtube.com/watch?v={id}"
+        thumb=v["thumbnailUrl"]
+        img=f'<img src="{e(thumb)}" alt="{e(title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">' if thumb else ''
+        if v["embeddable"]:
+            player=f'<div class="aa-video-consent"><button type="button" class="aa-original-video" data-aa-video="{id}" aria-label="YouTube-Video laden">{img}<span class="aa-video-play-icon" aria-hidden="true">▶</span><span class="aa-video-play-label">Video laden</span></button><p class="aa-video-privacy">Beim Laden des Players können Daten an Google übertragen werden. <a href="datenschutz.html">Datenschutz</a></p></div>'
+        else:
+            player=f'<a href="{watch}">{img}Auf YouTube ansehen</a>'
+        related=[x for x in valid if x["category"]==c and x["id"]!=id][:4]
+        body=f'<p><a href="youtube-archiv.html">← Alle Videos</a></p><p class="aa-archive-tag">{e(c)} · automatisch thematisch zugeordnet</p><h1>{e(title)}</h1><p>Veröffentlicht: <time datetime="{e(v["publishedAt"])}">{e(v["publishedAt"][:10])}</time> · {stamp(v["seconds"])}</p>{player}<p><a href="{watch}">Originalvideo auf YouTube ansehen →</a></p><p class="aa-video-notice">Automatisch erstellter Videosteckbrief aus öffentlichen YouTube-Daten. Keine vollständige Transkriptanalyse, keine aktuelle Nachrichtenmeldung oder Halal-Freigabe.</p><h2>Originalbeschreibung des Videos</h2>'
+        body+=f'<div class="aa-original-description">{e(desc)}</div>' if desc.strip() else '<p>Für dieses Video ist keine Beschreibung hinterlegt. Die Aussagen sind nur im Originalvideo verfügbar.</p>'
+        body+=chapters(desc,id)
+        body+='<h2>Prüffragen und weiterführende Tipps</h2><p>Allgemeine redaktionelle Prüfhilfe, keine Wiedergabe konkreter Videoaussagen.</p><ul>'+''.join(f'<li>{e(x)}</li>' for x in CHECKS[c])+'</ul>'
+        body+='<h2>Weitere Videos zum Thema</h2><ul>'+''.join(f'<li><a href="{e(x["path"])}">{e(x["title"])}</a></li>' for x in related)+'</ul><p><a href="methodik.html">Analysemethodik</a> · <a href="aaoifi-standard-erklaert.html">AAOIFI</a> · <a href="purification-erklaert.html">Purification</a></p>'
+        # Avoid mass indexing thin, unreviewed pages. Reviewed articles remain indexable.
+        page=layout(clean(title)[:150]+" | Amana Aktien", "Videosteckbrief: "+clean(title)[:135],path,body,"noindex, follow")
+        (ROOT/path).write_text(page,encoding="utf-8")
+    # Delete only generated metadata pages, never hand-written analyses.
+    for p in ROOT.glob("youtube-*.html"):
+        if re.fullmatch(r"youtube-[A-Za-z0-9_-]{11}\.html",p.name) and p.name not in expected:
+            if "Automatisch erstellter Videosteckbrief" in p.read_text(encoding="utf-8"):
+                p.unlink()
+    counts=Counter(v["category"] for v in valid)
+    options='<option value="">Alle Themen</option>'+''.join(f'<option value="{e(c)}">{e(c)} ({n})</option>' for c,n in sorted(counts.items()))
+    cards=[]
+    for v in valid:
+        img=f'<img src="{e(v["thumbnailUrl"])}" alt="{e(v["title"])}" loading="lazy" decoding="async" referrerpolicy="no-referrer">' if v["thumbnailUrl"] else '<span>Video</span>'
+        reviewed="Ausführliche Analyse" if any(x.get("id")==v["id"] and x.get("verified") for x in data) else "Videosteckbrief"
+        cards.append(f'<article class="aa-archive-card" data-category="{e(v["category"])}" data-seconds="{v["seconds"] if v["seconds"] is not None else -1}"><a class="aa-archive-thumb" href="{e(v["path"])}">{img}</a><div><p class="aa-archive-tag">{e(v["category"])} · {e(v["publishedAt"][:10])} · {stamp(v["seconds"])}</p><h2><a href="{e(v["path"])}">{e(v["title"])}</a></h2><p>{e(clean(v["description"])[:220])}</p><a href="{e(v["path"])}">{reviewed} öffnen →</a></div></article>')
+    body=f'<p><a href="video-analysen.html">← Redaktionelle Videoanalysen</a></p><h1>Alle Amana Aktien Videos</h1><p>{len(valid)} öffentliche Videos zu Halal-Aktien, ETFs, Finanzwissen, Tipps, historischen News und Remindern. Automatischer Import vom YouTube-Kanal; Themen werden anhand der Titel zugeordnet.</p><p>News sind ein Archiv früherer Beiträge, kein Live-Nachrichtendienst. Kurzvideos werden nach Laufzeit gefiltert, nicht als offiziell bestätigte YouTube Shorts bezeichnet.</p><div class="aa-archive-filters"><label for="archive-query">Videos suchen</label><input id="archive-query" type="search" placeholder="Unternehmen, Thema, ETF …"><label for="archive-category">Thema</label><select id="archive-category">{options}</select><label for="archive-length">Länge</label><select id="archive-length"><option value="">Alle Längen</option><option value="short">Bis 3 Minuten</option><option value="long">Über 3 Minuten</option></select></div><p id="archive-count" role="status">{len(valid)} Videos</p><div class="aa-archive-grid">{"".join(cards)}</div><p>Quelle: <a href="https://www.youtube.com/@AmanaAktien/videos">Amana Aktien auf YouTube</a>.</p><script src="youtube-archive.js" defer></script>'
+    archive=layout("Alle Videos: Halal Aktien, ETFs und Finanzwissen | Amana Aktien","Das vollständige Videoarchiv von Amana Aktien mit Aktienanalysen, ETFs, Tipps, News und Remindern.","youtube-archiv.html",body)
+    archive=archive.replace("</head>",schema({"@context":"https://schema.org","@type":"CollectionPage","name":"Amana Aktien Videoarchiv","url":BASE+"youtube-archiv.html","inLanguage":"de"})+"</head>")
+    (ROOT/"youtube-archiv.html").write_text(archive,encoding="utf-8")
+    (ROOT/"sitemap.xml").write_text(generate(),encoding="utf-8")
+    print(f"Archive: {len(valid)} videos; {len(expected)} metadata pages; {len(valid)-len(expected)} existing editorial pages preserved.")
+    for c,n in sorted(counts.items()):print(f"{c}: {n}")
+if __name__=="__main__":main()
