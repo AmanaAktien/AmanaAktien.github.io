@@ -59,6 +59,18 @@ def chapters(desc,id):
             items.append(f'<li><a href="https://www.youtube.com/watch?v={id}&amp;t={n}s">{e(t)} – {e(label)}</a></li>')
     return '<h2>Kapitel aus der Originalbeschreibung</h2><ol>'+''.join(items)+'</ol>' if items else ''
 
+
+def equity_overview(name):
+    facts=json.loads((ROOT/"data/equity-facts.json").read_text(encoding="utf-8")).get(name,{})
+    fields=[("date","Datenstand"),("shares","Ausstehende Aktien"),("price","Aktienkurs"),("cap","Marktkapitalisierung"),("cash","Nettofinanzposition"),("ev","Unternehmenswert (EV)"),("pe","KGV / Forward-KGV"),("yield","Dividendenrendite"),("isin","ISIN"),("margin","Profitabilität"),("equity","Eigenkapitalquote"),("fcf","Free Cashflow")]
+    caption=facts.get("source","Keine verifizierten Finanzkennzahlen verfügbar. Offene Datenfelder sind keine Nullwerte.")
+    body=f'<section class="aa-equity-overview"><h2>Übersicht zur {e(name)} Aktie</h2><table><caption>{e(caption)}</caption><tbody>'
+    for key,label in fields:
+        body+=f'<tr><th scope="row">{e(label)}</th><td>{e(facts.get(key,"Nicht belegt"))}</td></tr>'
+    body+='<tr><th scope="row">Aktueller Halal-Status</th><td>Nicht unabhängig bestätigt</td></tr></tbody></table>'
+    if facts.get("note"):body+=f'<p>{e(facts["note"])}</p>'
+    return body+'<p>Historische Angaben und Schätzungen sind keine aktuellen Börsenkurse oder Kaufempfehlungen.</p></section>'
+
 def editorial_context(v):
     """Company-specific qualitative research, separate from video claims.
     Match explicit names in titles only; avoid guessing ambiguous teaser videos."""
@@ -76,7 +88,7 @@ def editorial_context(v):
         body+='<h3>Bewertung und Kaufwürdigkeit</h3><p>Ein Kaufurteil setzt einen aktuellen Kurs, normalisierte Gewinne oder Free Cashflows je Aktie, realistische Wachstumsannahmen und eine angemessene Sicherheitsmarge voraus. Ohne diese Daten ist die Aktie derzeit nicht ausreichend bewertbar. Ein Kursrückgang allein ist kein Kaufsignal.</p><h3>Halal-Check</h3><p>Geschäftsfelder, nicht zulässige Nebenerträge, verzinsliche Schulden und Anlagen müssen nach dem gewählten Standard anhand aktueller Berichte geprüft werden. Keine bestätigte aktuelle Freigabe.</p>'
         if r["related"] and (ROOT/r["related"]).is_file():
             body+=f'<p><a href="{e(r["related"])}">Vertiefende Analyse zu {e(r["name"])} lesen →</a></p>'
-        return body+'</section>'
+        return equity_overview(r["name"])+body+'</section>'
     if v["category"]=="ETFs":
         return '<section class="aa-research-context"><h2>Fondsanalyse: Entscheidungskriterien</h2><h3>Index und Anlageuniversum</h3><p>Vor der Auswahl ist die konkrete Anteilsklasse über ISIN und Factsheet zu identifizieren. Der Index bestimmt Länder, Branchen und Ausschlüsse; ein islamischer Name allein belegt keine bestimmte Screening-Methodik.</p><h3>Kosten und Risiken</h3><p>TER, Tracking-Differenz, Handelskosten, Fondsgröße, Währung und Konzentration getrennt beurteilen. Historische Renditen sind keine Prognose.</p><h3>Purification und Eignung</h3><p>Prüfen, ob der Fonds selbst bereinigt und welche Dokumentation der Anbieter liefert. Ohne aktuelle Unterlagen ist keine abschließende Eignungsaussage möglich.</p><p><a href="halal-etfs.html">ETF-Grundlagen</a> · <a href="purification-erklaert.html">Purification</a></p></section>'
     return '<section class="aa-research-context"><h2>Redaktionelle Einordnung und Prüfstatus</h2><p>Der Titel und die öffentliche Beschreibung allein erlauben keine verlässliche vollständige Wiedergabe der Videoaussagen. Konkrete Unternehmen, Zahlen, Nachrichtenereignisse und religiöse Urteile werden erst nach eindeutiger Identifikation und Prüfung ergänzt. Die folgenden Fragen dienen der eigenen Recherche.</p></section>'

@@ -1,0 +1,71 @@
+{
+  "CEWE": {
+    "date": "29.10.2026",
+    "source": "Vom Nutzer bereitgestellte Abilitato-Analyse, Bewertungsstichtag 29.10.2026; Schätzungen des dortigen Autors, nicht unabhängig bestätigt.",
+    "shares": "6,85 Mio.",
+    "price": "116,00 EUR",
+    "cap": "795 Mio. EUR",
+    "cash": "110 Mio. EUR (Net Cash laut Quelle)",
+    "ev": "685 Mio. EUR",
+    "pe": "2026e: 12,9 / 2027e: 10,8",
+    "yield": "2026e: 2,7 % / 2027e: 2,8 %",
+    "isin": "DE0005403901",
+    "margin": "2025: EBIT-Marge 10,2 %",
+    "equity": "Ende 2025: 61 %",
+    "fcf": "2027e: 53,3 Mio. EUR (kalkulatorisch, Quelle)",
+    "note": "Marktkapitalisierung: 6,85 Mio. × 116 EUR ≈ 794,6 Mio. EUR. Unternehmenswert laut Quelle: 795 − 110 = 685 Mio. EUR. Die Schätzungen hängen unter anderem von der unterstellten Übernahme ab."
+  },
+  "Deckers Brands": {
+    "date": "31.03.2026 (Videostand)",
+    "source": "Historische Videoanalyse; Kennzahlen und Bilanzstichtage nicht unabhängig geprüft.",
+    "price": "ca. 93 USD",
+    "pe": "13,8 (historisch im Video; Gewinnbasis nicht eindeutig)",
+    "yield": "Keine Dividende laut Video",
+    "margin": "Operative Marge ca. 23 %; Nettomarge 19,38 %",
+    "note": "Im Video genannte liquide Mittel von rund 2 Mrd. und verzinsliche Schulden von 342 Mio. werden wegen nicht eindeutig dokumentierter Währung und Perioden nicht zu einer Net-Cash-Zahl verrechnet."
+  },
+  "Copart": {
+    "date": "03.10.2026 (Videostand)",
+    "source": "Historische Videoanalyse; Geschäftsjahr bis Juli 2026 laut Transkript.",
+    "price": "29,12 USD (im Video genannt)",
+    "pe": "17,7 (Gewinnbasis nicht eindeutig)",
+    "equity": "90,7 % laut Video",
+    "margin": "35,3 % EBIT-Marge (1,65 / 4,67 Mrd. USD)",
+    "fcf": "1,27 Mrd. USD (GJ 2026 laut Video)",
+    "note": "4,49 Mrd. USD liquide Mittel und kurzfristige Anlagen laut Video; exakte Nettofinanzposition nicht berechnet. Die 43,4 Mio. zurückgekauften Aktien sind nicht die ausstehenden Aktien."
+  },
+  "Tyler Technologies": {
+    "date": "11.10.2026 (Videostand)",
+    "source": "Historische Videoanalyse; Angaben nicht unabhängig geprüft.",
+    "shares": "41,9 Mio. (im Video genannt)",
+    "price": "ca. 329 USD",
+    "cap": "ca. 12,3 Mrd. USD (Video; widersprüchlich zur Aktienzahl)",
+    "pe": "28 (Gewinnbasis nicht eindeutig)",
+    "isin": "US9022521051",
+    "margin": "Operative Marge ca. 15 %; Nettomarge 13,36 %",
+    "note": "Plausibilitätsprüfung: 41,9 Mio. × 329 USD ≈ 13,79 Mrd. USD, nicht 12,3 Mrd. USD. Unterschiedliche Stichtage oder Aktienzahlbasis möglich. Kein Unternehmenswert aus inkonsistenten Daten."
+  },
+  "Globus Medical": {
+    "date": "09.10.2026 (Videostand)",
+    "source": "Historische Videoanalyse; keine unabhängige Aktualisierung.",
+    "pe": "ca. 15 (bereinigt laut Video)",
+    "margin": "Nettomarge ca. 17 %",
+    "fcf": "Knapp 600 Mio. USD laut Video; Periode nicht eindeutig",
+    "note": "Cash und Wertpapiere knapp 600 Mio. USD laut Video; verzinsliche Schuldenquote 2 %. Ohne absolute Schulden und übereinstimmenden Stichtag keine Net-Cash- oder EV-Berechnung."
+  },
+  "Adobe": {
+    "date": "18.10.2026 (Videostand)",
+    "source": "Historische Vergleichsanalyse Adobe, Globus Medical und Workday.",
+    "pe": "10 (Gewinnbasis nicht eindeutig)",
+    "yield": "Keine Dividende laut Video",
+    "margin": "Nettomarge 28,05 %",
+    "note": "Verzinsliche Schulden 6,7 Mrd. und Cash/Wertpapiere 5,6 Mrd. laut Video. Währung und gemeinsame Periode nicht eindeutig dokumentiert."
+  },
+  "Workday": {
+    "date": "18.10.2026 (Videostand)",
+    "source": "Historische Vergleichsanalyse Adobe, Globus Medical und Workday.",
+    "pe": "18 (Gewinnbasis nicht eindeutig)",
+    "margin": "Nettomarge 12,3 %",
+    "note": "Free Cashflow 2,8 Mrd. laut Video; Währung und Periode nicht eindeutig dokumentiert. Keine belastbare aktuelle Net-Cash-Zahl."
+  }
+}

@@ -9,6 +9,7 @@ on:
       - 'scripts/youtube_inventory.py'
       - 'scripts/build_youtube_archive.py'
       - 'data/company-research.json'
+      - 'data/equity-facts.json'
       - 'youtube-archive.css'
       - 'youtube-archive.js'
       - '.github/workflows/youtube-inventory.yml'
