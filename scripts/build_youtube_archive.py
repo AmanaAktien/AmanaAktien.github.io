@@ -28,30 +28,69 @@ CHECKS = {
 def e(s): return html.escape(str(s), quote=True)
 def cat(v):
     # Title takes precedence over hashtags or boilerplate in descriptions.
-    t=v["title"].casefold()
+    t=re.sub(r"#\S+","",v.get("displayTitle",v["title"])).casefold()
+    if re.search(r"\b(reminder|ermahnung|sabr|geduld|mindset|inspiration)\b",t):return "Reminder & Mindset"
+    if re.search(r"\b(etfs?|etcs?|ucits|sukuk|igda|mwim|iusd|iusf|xasb)\b",t):return "ETFs"
+    if re.search(r"\b(aktien?|aktienanalyse|qualitätsaktie\w*|aktiencheck)\b",t):return "Aktienanalysen"
+    if re.search(r"\b(adobe|copart|nike|apple|nvidia|broadcom|dexcom|autodesk|zoetis|resmed|scout24|servicenow|stryker|hermès|rightmove|rollins|monotaro|sap|asml|atoss)\b",t) and not re.search(r"\b(ceo|news|nachrichten)\b",t):return "Aktienanalysen"
     return next((name for name,pattern in CATEGORIES if re.search(pattern,t)), "Weitere Videos")
+
+TITLE_OVERRIDES={
+    "R7cO4z8X7uM":"Adobe, Globus Medical und Workday: drei Halal-Aktien im Vergleich",
+    "cxIMg3CqPiM":"Deckers Brands Aktie: HOKA, UGG und Halal-Check",
+    "wexXehFB7ps":"Clicks Group Aktie: Bewertung und Halal-Check",
+    "hgTLOXwCDIY":"DexCom Aktie: Geschäftsmodell, Bewertung und Halal-Check",
+    "sb04k9fae-U":"ATOSS Software Aktie: Geschäftsmodell und Bewertung",
+    "UIkrswpgLLY":"Nike Aktie: Kursrückgang und Halal-Check (Teil 1)",
+}
+def display_title(v):
+    raw=clean(re.sub(r"#\S+","",v["title"]))
+    raw=re.sub(r"[\u200b\u200e\u200f\ufe0f]","",raw).strip()
+    if v["id"] in TITLE_OVERRIDES:return TITLE_OVERRIDES[v["id"]]
+    if re.fullmatch(r"halal\s+etf\s+des\s+tages",raw,re.I):
+        candidates=[("Invesco MSCI ACWI Islamic M-Series",r"\b(?:MWIM|Invesco MSCI ACWI Islamic)\b"),("Invesco Dow Jones Islamic Global Developed Markets",r"\b(?:IGDA|Invesco Dow Jones Islamic Global Developed)\b"),("iShares STOXX Europe 600 Health Care",r"iShares STOXX Europe 600 Health Care"),("iShares MSCI World Islamic",r"iShares MSCI World Islamic"),("iShares MSCI USA Islamic",r"iShares MSCI USA Islamic"),("iShares MSCI EM Islamic",r"iShares MSCI EM Islamic")]
+        hits=[name for name,pattern in candidates if re.search(pattern,v["description"],re.I)]
+        if len(hits)==1:return hits[0]+" ETF: Kurzvorstellung"
+    return raw or clean(v["title"])
+
+def clip(text,limit):
+    if len(text)<=limit:return text
+    head=text[:limit-1]
+    sentences=list(re.finditer(r"[.!?](?=\s|$)",head))
+    if sentences and sentences[-1].end()>=limit*.65:return head[:sentences[-1].end()]
+    return head.rsplit(" ",1)[0].rstrip(" ,;:-")+"…" if " " in head else head+"…"
+
+def updated_links(text):
+    return re.sub(r"https?://amanaaktien\.github\.io(?=/|\s|$)",BASE.rstrip("/"),text,flags=re.I)
+
+def exclusion_reasons(v):
+    reasons=[]
+    if v.get("embeddable") is not True:reasons.append("embedding disabled by YouTube")
+    if not v.get("thumbnailUrl"):reasons.append("missing or invalid thumbnail")
+    if not v.get("seconds") or v["seconds"]<=0:reasons.append("invalid duration")
+    if not clean(v.get("title","")):reasons.append("empty title")
+    try:
+        if not datetime.fromisoformat(v["publishedAt"].replace("Z","+00:00")).tzinfo:reasons.append("missing timezone")
+    except (ValueError,TypeError,KeyError):reasons.append("invalid upload date")
+    return reasons
 def clean(s):
     return " ".join(re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]", "", str(s)).split())
 
 def eligible(v):
-    try:
-        date=datetime.fromisoformat(v["publishedAt"].replace("Z","+00:00"))
-        return bool(date.tzinfo and v["embeddable"] is True and v["thumbnailUrl"] and clean(v["title"]) and v["seconds"] and v["seconds"]>0)
-    except (ValueError,TypeError,KeyError):
-        return False
+    return not exclusion_reasons(v)
 
 def video_description(v):
     # Keep genuine video text; avoid interpreting the transcript or inventing claims.
-    title=clean(v["title"])
-    text=clean(v["description"])
-    return (title + ". " + text if text else title + " – Video von Amana Aktien, veröffentlicht am " + v["publishedAt"][:10] + ".")[:2048]
+    title=v.get("displayTitle",clean(v["title"]))
+    text=clean(updated_links(v["description"]))
+    return clip(text or title.rstrip(".!?")+" – Video von Amana Aktien, veröffentlicht am "+v["publishedAt"][:10]+".",2048)
 
 def meta_description(v):
-    title=clean(v["title"])
-    return (title + " – Originalvideo von Amana Aktien vom " + v["publishedAt"][:10] + ". " + clean(v["description"]))[:155]
+    title=v.get("displayTitle",clean(v["title"]))
+    return clip(title.rstrip(".!?")+" – Originalvideo vom "+v["publishedAt"][:10]+". "+clean(updated_links(v["description"])),155)
 
 def video_record(v):
-    return {"page":v["path"],"id":v["id"],"verified":True,"title":clean(v["title"]),
+    return {"page":v["path"],"id":v["id"],"verified":True,"title":v.get("displayTitle",clean(v["title"])),
             "description":video_description(v),"uploadDate":v["publishedAt"],
             "thumbnailUrl":v["thumbnailUrl"],"duration":v["duration"],"seconds":v["seconds"]}
 
@@ -148,6 +187,7 @@ def main():
         id=v["id"]
         if not re.fullmatch(r"[A-Za-z0-9_-]{11}",id) or id in seen:raise ValueError("Invalid or duplicate video ID")
         seen.add(id)
+        v["displayTitle"]=display_title(v)
         v["category"]=cat(v)
         v["seconds"]=duration(v.get("duration"))
         v["path"]="youtube-"+id+".html"
@@ -156,10 +196,10 @@ def main():
     # Dedicated watch page per video; authored articles remain separate.
     expected=set()
     records=[]
-    titles=Counter(clean(v["title"])[:54].casefold() for v in valid)
+    titles=Counter(clip(v["displayTitle"],54).casefold() for v in valid)
     descriptions=Counter(meta_description(v) for v in valid)
     for v in valid:
-        id,title,desc,c,path=v["id"],v["title"],v["description"],v["category"],v["path"]
+        id,title,desc,c,path=v["id"],v["displayTitle"],v["description"],v["category"],v["path"]
         expected.add(path)
         watch=f"https://www.youtube.com/watch?v={id}"
         thumb=v["thumbnailUrl"]
@@ -167,25 +207,27 @@ def main():
         if v["embeddable"]:
             player=f'<div class="aa-video-consent" id="video" data-embed-url="https://www.youtube-nocookie.com/embed/{id}"><button type="button" class="aa-original-video" data-aa-video="{id}" aria-label="YouTube-Video laden">{img}<span class="aa-video-play-icon" aria-hidden="true">▶</span><span class="aa-video-play-label">Video laden</span></button><p class="aa-video-privacy">Beim Laden des Players können Daten an Google übertragen werden. <a href="datenschutz.html">Datenschutz</a></p></div>'
         else:
-            player=f'<a href="{watch}">{img}Auf YouTube ansehen</a>'
+            player=f'<a href="{watch}">{img}Auf YouTube ansehen</a><p>Die Einbettung ist laut YouTube nicht verfügbar. Das Originalvideo kann direkt auf YouTube angesehen werden.</p>'
         related=[x for x in valid if x["category"]==c and x["id"]!=id][:4]
         body=f'<p><a href="youtube-archiv.html">← Alle Videos</a></p><p class="aa-archive-tag">{e(c)} · automatisch thematisch zugeordnet</p><h1>{e(title)}</h1><p>Veröffentlicht: <time datetime="{e(v["publishedAt"])}">{e(v["publishedAt"][:10])}</time> · {stamp(v["seconds"])}</p>{player}<p><a href="{watch}">Originalvideo auf YouTube ansehen →</a></p><p class="aa-video-notice">Automatisch erstellter Videosteckbrief aus öffentlichen YouTube-Daten. Keine vollständige Transkriptanalyse, keine aktuelle Nachrichtenmeldung oder Halal-Freigabe.</p><h2>Originalbeschreibung des Videos</h2>'
-        body+=f'<div class="aa-original-description">{e(desc)}</div>' if desc.strip() else '<p>Für dieses Video ist keine Beschreibung hinterlegt. Die Aussagen sind nur im Originalvideo verfügbar.</p>'
+        body+=f'<div class="aa-original-description">{e(updated_links(desc))}</div>' if desc.strip() else '<p>Für dieses Video ist keine Beschreibung hinterlegt. Die Aussagen sind nur im Originalvideo verfügbar.</p>'
         body+=chapters(desc,id)
+        if title!=clean(v["title"]):
+            body+=f'<p>Originaltitel auf YouTube: {e(v["title"])}</p>'
         if id in editorial:
             body+=f'<p><a href="{e(editorial[id])}">Redaktionellen Begleitartikel lesen →</a></p>'
-        body+=editorial_context(v)
+        body+=editorial_context(v) if v["seconds"] is not None and v["seconds"]>180 else '<p>Für die vertiefende Recherche: <a href="aktien-analysen.html">Schriftliche Aktienanalysen</a> · <a href="video-analysen.html">Ausführliche Videoanalysen</a>.</p>'
         body+='<h2>Prüffragen und weiterführende Tipps</h2><p>Allgemeine redaktionelle Prüfhilfe, keine Wiedergabe konkreter Videoaussagen.</p><ul>'+''.join(f'<li>{e(x)}</li>' for x in CHECKS[c])+'</ul>'
         body+='<h2>Weitere Videos zum Thema</h2><ul>'+''.join(f'<li><a href="{e(x["path"])}">{e(x["title"])}</a></li>' for x in related)+'</ul><p><a href="methodik.html">Analysemethodik</a> · <a href="aaoifi-standard-erklaert.html">AAOIFI</a> · <a href="purification-erklaert.html">Purification</a></p>'
         # Watch pages can be useful without full transcripts; exclude unplayable or incomplete videos.
         can_index=eligible(v)
         suffix=" | Amana Aktien"
-        short=clean(title)[:54]
+        short=clip(title,54)
         if titles[short.casefold()]>1:
-            short=short[:40]+" · "+id
+            short=clip(short,40)+" · "+id
         meta=meta_description(v)
         if descriptions[meta]>1:
-            meta=meta[:140]+" · "+id
+            meta=clip(meta,140)+" · "+id
         page=layout(short+suffix,meta,path,body,"index, follow, max-image-preview:large" if can_index else "noindex, follow")
         markup=schema(breadcrumbs(v))
         if can_index:
@@ -205,9 +247,9 @@ def main():
     cards=[]
     for v in valid:
         img=f'<img src="{e(v["thumbnailUrl"])}" alt="{e(v["title"])}" loading="lazy" decoding="async" referrerpolicy="no-referrer">' if v["thumbnailUrl"] else '<span>Video</span>'
-        reviewed="Video mit Begleitartikel" if v["id"] in editorial else "Video ansehen"
-        cards.append(f'<article class="aa-archive-card" data-category="{e(v["category"])}" data-seconds="{v["seconds"] if v["seconds"] is not None else -1}"><a class="aa-archive-thumb" href="{e(v["path"])}">{img}</a><div><p class="aa-archive-tag">{e(v["category"])} · {e(v["publishedAt"][:10])} · {stamp(v["seconds"])}</p><h2><a href="{e(v["path"])}">{e(v["title"])}</a></h2><p>{e(clean(v["description"])[:220])}</p><a href="{e(v["path"])}">{reviewed} öffnen →</a></div></article>')
-    body=f'<p><a href="video-analysen.html">← Redaktionelle Videoanalysen</a></p><h1>Alle Amana Aktien Videos</h1><p>{len(valid)} öffentliche Videos zu Halal-Aktien, ETFs, Finanzwissen, Tipps, historischen News und Remindern. Automatischer Import vom YouTube-Kanal; Themen werden anhand der Titel zugeordnet.</p><p>News sind ein Archiv früherer Beiträge, kein Live-Nachrichtendienst. Kurzvideos werden nach Laufzeit gefiltert, nicht als offiziell bestätigte YouTube Shorts bezeichnet.</p><div class="aa-archive-filters"><label for="archive-query">Videos suchen</label><input id="archive-query" type="search" placeholder="Unternehmen, Thema, ETF …"><label for="archive-category">Thema</label><select id="archive-category">{options}</select><label for="archive-length">Länge</label><select id="archive-length"><option value="">Alle Längen</option><option value="short">Bis 3 Minuten</option><option value="long">Über 3 Minuten</option></select></div><p id="archive-count" role="status">{len(valid)} Videos</p><div class="aa-archive-grid">{"".join(cards)}</div><p>Quelle: <a href="https://www.youtube.com/@AmanaAktien/videos">Amana Aktien auf YouTube</a>.</p><script src="youtube-archive.js" defer></script>'
+        reviewed="Video mit Begleitartikel öffnen" if v["id"] in editorial else "Video ansehen"
+        cards.append(f'<article class="aa-archive-card" data-category="{e(v["category"])}" data-seconds="{v["seconds"] if v["seconds"] is not None else -1}"><a class="aa-archive-thumb" href="{e(v["path"])}">{img}</a><div><p class="aa-archive-tag">{e(v["category"])} · {e(v["publishedAt"][:10])} · {stamp(v["seconds"])}</p><h2><a href="{e(v["path"])}">{e(v["displayTitle"])}</a></h2><p>{e(clip(clean(updated_links(v["description"])),220))}</p><a href="{e(v["path"])}">{reviewed} →</a></div></article>')
+    body=f'<p><a href="video-analysen.html">← Redaktionelle Videoanalysen</a></p><h1>Alle Amana Aktien Videos</h1><p>{len(valid)} öffentliche Videos zu Halal-Aktien, ETFs, Finanzwissen, Tipps, historischen News und Remindern. Automatischer Import vom YouTube-Kanal; Themen werden anhand der Titel und eindeutig identifizierter Videoinhalte zugeordnet.</p><p>News sind ein Archiv früherer Beiträge, kein Live-Nachrichtendienst. Kurzvideos werden nach Laufzeit gefiltert, nicht als offiziell bestätigte YouTube Shorts bezeichnet.</p><div class="aa-archive-filters"><label for="archive-query">Videos suchen</label><input id="archive-query" type="search" placeholder="Unternehmen, Thema, ETF …"><label for="archive-category">Thema</label><select id="archive-category">{options}</select><label for="archive-length">Länge</label><select id="archive-length"><option value="">Alle Längen</option><option value="short">Bis 3 Minuten</option><option value="long">Über 3 Minuten</option></select></div><p id="archive-count" role="status">{len(valid)} Videos</p><div class="aa-archive-grid">{"".join(cards)}</div><p>Quelle: <a href="https://www.youtube.com/@AmanaAktien/videos">Amana Aktien auf YouTube</a>.</p><script src="youtube-archive.js" defer></script>'
     archive=layout("Alle Videos: Halal Aktien, ETFs und Finanzwissen | Amana Aktien","Das vollständige Videoarchiv von Amana Aktien mit Aktienanalysen, ETFs, Tipps, News und Remindern.","youtube-archiv.html",body)
     archive=archive.replace("</head>",schema({"@context":"https://schema.org","@type":"CollectionPage","name":"Amana Aktien Videoarchiv","url":BASE+"youtube-archiv.html","inLanguage":"de"})+"</head>")
     (ROOT/"youtube-archiv.html").write_text(archive,encoding="utf-8")
@@ -220,7 +262,7 @@ def main():
     summary=f"Public videos: {len(valid)}; dedicated pages: {len(expected)}; video sitemap: {n}; excluded: {len(valid)-n}; editorial articles preserved: {len(editorial)}."
     print(summary)
     for v in valid:
-        if not eligible(v):print("Excluded from video sitemap:",v["id"])
+        if not eligible(v):print("Excluded from video sitemap:",v["id"],"; ".join(exclusion_reasons(v)))
     import os
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as out:
