@@ -1,0 +1,34 @@
+name: YouTube inventory
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/youtube_inventory.py'
+      - '.github/workflows/youtube-inventory.yml'
+permissions:
+  contents: read
+concurrency:
+  group: youtube-inventory
+  cancel-in-progress: false
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch public YouTube catalog
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 scripts/youtube_inventory.py
+      - name: Save short-lived public metadata inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-inventory
+          path: youtube-inventory/inventory.json
+          retention-days: 7
+          if-no-files-found: error
