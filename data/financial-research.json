@@ -1,0 +1,160 @@
+{
+  "Adobe": {
+    "period": "GJ 2025, Ende 28.11.2025",
+    "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000135/adbeex991q425.htm",
+    "rows": [
+      [
+        "Umsatz",
+        "23,77 Mrd. USD"
+      ],
+      [
+        "Umsatzwachstum",
+        "+11 %"
+      ],
+      [
+        "Operatives Ergebnis (GAAP)",
+        "8,71 Mrd. USD"
+      ],
+      [
+        "Operative Marge (berechnet)",
+        "36,6 %"
+      ],
+      [
+        "Operativer Cashflow",
+        "10,03 Mrd. USD"
+      ]
+    ],
+    "comment": "Die hohe operative Marge unterstreicht die Skalierbarkeit des Abonnementgeschäfts. Entscheidend für die Bewertung ist, ob generative KI die Ertragskraft erhöht oder Preissetzungsmacht und Kundenbindung schwächt."
+  },
+  "Apple": {
+    "period": "GJ 2026, Ende 26.09.2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "rows": [
+      [
+        "Umsatz",
+        "rund 479 Mrd. USD"
+      ],
+      [
+        "Nettogewinn",
+        "132,175 Mrd. USD"
+      ],
+      [
+        "Nettogewinn Vorjahr",
+        "112,010 Mrd. USD"
+      ],
+      [
+        "Gewinnwachstum (berechnet)",
+        "+18,0 %"
+      ],
+      [
+        "Nettomarge (gerundet)",
+        "27,6 %"
+      ]
+    ],
+    "comment": "Die Gewinnentwicklung ist positiv. Für die Kaufwürdigkeit sind jedoch ein aktuelles Kursniveau, die Nachhaltigkeit des Gerätegeschäfts und die Ertragsqualität der Services erforderlich."
+  },
+  "NVIDIA": {
+    "period": "Q3 GJ 2027, Ende 25.10.2026; veröffentlicht 17.11.2026",
+    "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx",
+    "rows": [
+      [
+        "Quartalsumsatz",
+        "115,8 Mrd. USD"
+      ],
+      [
+        "Umsatzwachstum zum Vorjahr",
+        "+103 %"
+      ],
+      [
+        "Nettogewinn",
+        "65,3 Mrd. USD"
+      ],
+      [
+        "Nettomarge (berechnet)",
+        "56,4 %"
+      ],
+      [
+        "Dividenden und Aktienrückkäufe im Quartal",
+        "28,1 Mrd. USD"
+      ]
+    ],
+    "comment": "Die außerordentliche Profitabilität zeigt die gegenwärtige Ertragskraft. Ein Bewertungsmodell darf diese Wachstumsrate nicht ungeprüft über fünf Jahre fortschreiben; Investitionszyklen, Wettbewerb und Kundenkonzentration sind entscheidend."
+  },
+  "Arista Networks": {
+    "period": "GJ 2025, Ende 31.12.2025",
+    "url": "https://www.arista.com/en/company/news/press-release/23416-pr-20260212",
+    "rows": [
+      [
+        "Umsatz",
+        "9,006 Mrd. USD"
+      ],
+      [
+        "Umsatzwachstum",
+        "+28,6 %"
+      ],
+      [
+        "Nettogewinn (GAAP)",
+        "3,511 Mrd. USD"
+      ],
+      [
+        "Nettomarge (berechnet)",
+        "39,0 %"
+      ],
+      [
+        "Verwässertes EPS (GAAP)",
+        "2,75 USD"
+      ]
+    ],
+    "comment": "Wachstum und Nettomarge sprechen für hohe Produktqualität und Skalierung. Die Abhängigkeit von großen Rechenzentrumskunden bleibt ein wesentliches Bewertungsrisiko."
+  },
+  "ServiceNow": {
+    "period": "GJ 2025, Ende 31.12.2025",
+    "url": "https://investor.servicenow.com/news/news-details/2026/ServiceNow-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results-Board-of-Directors-Authorizes-Additional-5B-for-Share-Repurchase-Program/default.aspx",
+    "rows": [
+      [
+        "Operative Marge (GAAP, Gesamtjahr)",
+        "13,5 %"
+      ],
+      [
+        "Free-Cashflow-Marge (Unternehmensdefinition, Gesamtjahr)",
+        "35 %"
+      ],
+      [
+        "Abonnementumsatz Q4",
+        "3,466 Mrd. USD"
+      ],
+      [
+        "Abonnementwachstum Q4",
+        "+21 %"
+      ]
+    ],
+    "comment": "Die Differenz zwischen bilanzieller operativer Marge und bereinigter Cashflow-Marge verlangt eine genaue Prüfung aktienbasierter Vergütung und Verwässerung. Quartals- und Jahresdaten werden getrennt ausgewiesen."
+  },
+  "Workday": {
+    "period": "GJ 2026, veröffentlicht 24.02.2026",
+    "url": "https://newsroom.workday.com/2026-02-24-Workday-Announces-Fiscal-2026-Fourth-Quarter-and-Full-Year-Financial-Results",
+    "rows": [
+      [
+        "Free Cashflow (Unternehmensdefinition)",
+        "2,777 Mrd. USD"
+      ],
+      [
+        "Free-Cashflow-Wachstum",
+        "+26,7 %"
+      ],
+      [
+        "Abonnement-Auftragsbestand",
+        "28,101 Mrd. USD"
+      ],
+      [
+        "Wachstum des Auftragsbestands",
+        "+12,2 %"
+      ],
+      [
+        "Restrukturierungsaufwand",
+        "303 Mio. USD"
+      ]
+    ],
+    "comment": "Der Auftragsbestand enthält Akquisitionseffekte und ist nicht mit Jahresumsatz gleichzusetzen. Cashflow-Wachstum muss gemeinsam mit Restrukturierungsaufwand, Aktienvergütung und Nettoaktienzahl bewertet werden."
+  }
+}
