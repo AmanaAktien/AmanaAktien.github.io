@@ -1,21 +1,9 @@
-# Video-SEO: redaktionelle Checkliste
+# Video-SEO
 
-Die Seite video-analysen.html ist eine Sammlung externer YouTube-Links, keine Watch Page. Sie nutzt CollectionPage und ItemList. Keine Video-Sitemap für reine Linklisten.
+Der tägliche YouTube-Import erzeugt eine eigenständige Wiedergabeseite pro öffentlichem Video. Redaktionelle Artikel bleiben unverändert und werden von der Videoseite verlinkt. Nur öffentliche, einbettbare Videos mit gültigem Datum, Thumbnail, Titel und positiver Laufzeit werden in die Video-Sitemap aufgenommen. Nicht geeignete Videos bleiben als noindex-Steckbrief im Archiv.
 
-Für jedes geplante Video einzeln anhand von YouTube Studio oder öffentlich zugänglichen Originaldaten prüfen:
-- Video-ID und Kanalzugehörigkeit, Wiedergabe/Einbettbarkeit.
-- Tatsächlicher Titel, Beschreibung, Veröffentlichungsdatum mit Zeitzone (ISO 8601).
-- Erreichbares Thumbnail und tatsächliche Laufzeit (ISO 8601).
-- Eigenständige, hilfreiche Zusammenfassung aus dem Video; keine erfundenen Aussagen oder Halal-Einstufungen.
-- Eigene kanonische Watch Page, Video als Hauptinhalt, zugänglicher Player mit Datenschutzhinweis und geprüftem Einwilligungskonzept.
-- VideoObject mit name, description, thumbnailUrl, uploadDate, embedUrl und optional duration; Angaben müssen zum sichtbaren Inhalt passen.
-- Video-Sitemap erst für tatsächlich veröffentlichte geeignete Watch Pages: loc, video:title, video:description, video:thumbnail_loc, video:player_loc.
-- Nach Veröffentlichung Google URL-Prüfung und Videoindexierung kontrollieren. Kein Anspruch auf Video-Rich-Results.
+Die aus der API erzeugte Datei data/watch-videos.json dient der reproduzierbaren XML- und Schema-Prüfung. Das Sitemap-XML wird zusammen mit den Wiedergabeseiten veröffentlicht. Die alte Video-Sitemap bleibt bis zum ersten erfolgreichen Import gültig. Neue Videos werden täglich verarbeitet. Kein API-Schlüssel im Repository.
 
-Offizielle Dokumentation:
-https://developers.google.com/search/docs/appearance/video?hl=de
-https://developers.google.com/search/docs/appearance/structured-data/video
-https://developers.google.com/search/docs/crawling-indexing/sitemaps/video-sitemaps
+Datenschutz: YouTube-Player werden weiterhin erst nach Klick geladen, externe Vorschaubilder bereits davor. Google empfiehlt für die Videoindexierung Player ohne notwendige Nutzerinteraktion. Daher ist die tatsächliche Videoindexierung trotz Sitemap und Schema nicht garantiert. Kein User-Agent-Trick, keine automatische Einwilligung. Siehe https://developers.google.com/search/docs/appearance/video?hl=de .
 
-## Generator
-Die vier Video-Unterseiten sind vorläufig noindex. Originaldaten in `data/videos.json` ergänzen, passende sichtbare Watch Page und VideoObject erstellen und erst nach Prüfung `verified: true` setzen. `python3 scripts/generate_video_sitemap.py` ausführen und die erzeugte XML gemeinsam committen. Erst dann in Search Console einreichen. Bei null verifizierten Videos wird bewusst keine leere Sitemap publiziert.
+Search Console: bestehende video-sitemap.xml behalten; URL-Prüfung und Videoindexierungsbericht verwenden. Keine Behauptung, dass alle eingereichten Videos indexiert sind. Die statische Prüfung ersetzt keinen Google-Render-Test.

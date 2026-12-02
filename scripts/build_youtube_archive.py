@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 from collections import Counter
 from datetime import datetime
 from generate_sitemap import ROOT, BASE, generate
+from generate_video_sitemap import generate as generate_video
 
 CATEGORIES = [
     ("News & Markt", r"\b(news|nachrichten|crash|marktupdate|börsencrash|fed|ezb|zinsen|quartalszahlen|earnings|inflation)\b"),
@@ -29,7 +30,43 @@ def cat(v):
     # Title takes precedence over hashtags or boilerplate in descriptions.
     t=v["title"].casefold()
     return next((name for name,pattern in CATEGORIES if re.search(pattern,t)), "Weitere Videos")
-def clean(s): return " ".join(str(s).split())
+def clean(s):
+    return " ".join(re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]", "", str(s)).split())
+
+def eligible(v):
+    try:
+        date=datetime.fromisoformat(v["publishedAt"].replace("Z","+00:00"))
+        return bool(date.tzinfo and v["embeddable"] is True and v["thumbnailUrl"] and clean(v["title"]) and v["seconds"] and v["seconds"]>0)
+    except (ValueError,TypeError,KeyError):
+        return False
+
+def video_description(v):
+    # Keep genuine video text; avoid interpreting the transcript or inventing claims.
+    title=clean(v["title"])
+    text=clean(v["description"])
+    return (title + ". " + text if text else title + " – Video von Amana Aktien, veröffentlicht am " + v["publishedAt"][:10] + ".")[:2048]
+
+def meta_description(v):
+    title=clean(v["title"])
+    return (title + " – Originalvideo von Amana Aktien vom " + v["publishedAt"][:10] + ". " + clean(v["description"]))[:155]
+
+def video_record(v):
+    return {"page":v["path"],"id":v["id"],"verified":True,"title":clean(v["title"]),
+            "description":video_description(v),"uploadDate":v["publishedAt"],
+            "thumbnailUrl":v["thumbnailUrl"],"duration":v["duration"],"seconds":v["seconds"]}
+
+def video_markup(item):
+    return {"@context":"https://schema.org","@type":"VideoObject","@id":BASE+item["page"]+"#video",
+            "name":item["title"],"description":item["description"],"thumbnailUrl":item["thumbnailUrl"],
+            "uploadDate":item["uploadDate"],"duration":item["duration"],
+            "embedUrl":"https://www.youtube-nocookie.com/embed/"+item["id"],
+            "url":BASE+item["page"],"inLanguage":"de","publisher":{"@id":BASE+"#organization"}}
+
+def breadcrumbs(v):
+    return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Startseite","item":BASE},
+        {"@type":"ListItem","position":2,"name":"Videoarchiv","item":BASE+"youtube-archiv.html"},
+        {"@type":"ListItem","position":3,"name":clean(v["title"]),"item":BASE+v["path"]}]}
 def valid_thumb(s):
     if not isinstance(s,str): return False
     u=urlsplit(s)
@@ -113,31 +150,50 @@ def main():
         seen.add(id)
         v["category"]=cat(v)
         v["seconds"]=duration(v.get("duration"))
-        v["path"]=editorial.get(id,"youtube-"+id+".html")
+        v["path"]="youtube-"+id+".html"
         if not valid_thumb(v.get("thumbnailUrl")):v["thumbnailUrl"]=None
         valid.append(v)
-    # Generate only dedicated metadata pages, preserving all authored pages.
+    # Dedicated watch page per video; authored articles remain separate.
     expected=set()
+    records=[]
+    titles=Counter(clean(v["title"])[:54].casefold() for v in valid)
+    descriptions=Counter(meta_description(v) for v in valid)
     for v in valid:
-        if v["id"] in editorial:continue
         id,title,desc,c,path=v["id"],v["title"],v["description"],v["category"],v["path"]
         expected.add(path)
         watch=f"https://www.youtube.com/watch?v={id}"
         thumb=v["thumbnailUrl"]
-        img=f'<img src="{e(thumb)}" alt="{e(title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">' if thumb else ''
+        img=f'<img src="{e(thumb)}" alt="{e(title)}" width="{int(v.get("thumbnailWidth") or 480)}" height="{int(v.get("thumbnailHeight") or 360)}" decoding="async" fetchpriority="high" referrerpolicy="no-referrer">' if thumb else ''
         if v["embeddable"]:
-            player=f'<div class="aa-video-consent"><button type="button" class="aa-original-video" data-aa-video="{id}" aria-label="YouTube-Video laden">{img}<span class="aa-video-play-icon" aria-hidden="true">▶</span><span class="aa-video-play-label">Video laden</span></button><p class="aa-video-privacy">Beim Laden des Players können Daten an Google übertragen werden. <a href="datenschutz.html">Datenschutz</a></p></div>'
+            player=f'<div class="aa-video-consent" id="video" data-embed-url="https://www.youtube-nocookie.com/embed/{id}"><button type="button" class="aa-original-video" data-aa-video="{id}" aria-label="YouTube-Video laden">{img}<span class="aa-video-play-icon" aria-hidden="true">▶</span><span class="aa-video-play-label">Video laden</span></button><p class="aa-video-privacy">Beim Laden des Players können Daten an Google übertragen werden. <a href="datenschutz.html">Datenschutz</a></p></div>'
         else:
             player=f'<a href="{watch}">{img}Auf YouTube ansehen</a>'
         related=[x for x in valid if x["category"]==c and x["id"]!=id][:4]
         body=f'<p><a href="youtube-archiv.html">← Alle Videos</a></p><p class="aa-archive-tag">{e(c)} · automatisch thematisch zugeordnet</p><h1>{e(title)}</h1><p>Veröffentlicht: <time datetime="{e(v["publishedAt"])}">{e(v["publishedAt"][:10])}</time> · {stamp(v["seconds"])}</p>{player}<p><a href="{watch}">Originalvideo auf YouTube ansehen →</a></p><p class="aa-video-notice">Automatisch erstellter Videosteckbrief aus öffentlichen YouTube-Daten. Keine vollständige Transkriptanalyse, keine aktuelle Nachrichtenmeldung oder Halal-Freigabe.</p><h2>Originalbeschreibung des Videos</h2>'
         body+=f'<div class="aa-original-description">{e(desc)}</div>' if desc.strip() else '<p>Für dieses Video ist keine Beschreibung hinterlegt. Die Aussagen sind nur im Originalvideo verfügbar.</p>'
         body+=chapters(desc,id)
+        if id in editorial:
+            body+=f\'<p><a href="{e(editorial[id])}">Redaktionellen Begleitartikel lesen →</a></p>\'
         body+=editorial_context(v)
         body+='<h2>Prüffragen und weiterführende Tipps</h2><p>Allgemeine redaktionelle Prüfhilfe, keine Wiedergabe konkreter Videoaussagen.</p><ul>'+''.join(f'<li>{e(x)}</li>' for x in CHECKS[c])+'</ul>'
         body+='<h2>Weitere Videos zum Thema</h2><ul>'+''.join(f'<li><a href="{e(x["path"])}">{e(x["title"])}</a></li>' for x in related)+'</ul><p><a href="methodik.html">Analysemethodik</a> · <a href="aaoifi-standard-erklaert.html">AAOIFI</a> · <a href="purification-erklaert.html">Purification</a></p>'
-        # Avoid mass indexing thin, unreviewed pages. Reviewed articles remain indexable.
-        page=layout(clean(title)[:150]+" | Amana Aktien", "Videosteckbrief: "+clean(title)[:135],path,body,"noindex, follow")
+        # Watch pages can be useful without full transcripts; exclude unplayable or incomplete videos.
+        can_index=eligible(v)
+        suffix=" | Amana Aktien"
+        short=clean(title)[:54]
+        if titles[short.casefold()]>1:
+            short=short[:40]+" · "+id
+        meta=meta_description(v)
+        if descriptions[meta]>1:
+            meta=meta[:140]+" · "+id
+        page=layout(short+suffix,meta,path,body,"index, follow, max-image-preview:large" if can_index else "noindex, follow")
+        markup=schema(breadcrumbs(v))
+        if can_index:
+            item=video_record(v)
+            records.append(item)
+            markup+=schema(video_markup(item))
+            markup+=f'<meta property="og:type" content="video.other"><meta property="og:title" content="{e(item["title"])}"><meta property="og:description" content="{e(meta)}"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{e(thumb)}"><meta property="og:video" content="https://www.youtube-nocookie.com/embed/{id}"><meta property="og:video:type" content="text/html"><meta name="twitter:card" content="summary_large_image">'
+        page=page.replace("</head>",markup+"</head>")
         (ROOT/path).write_text(page,encoding="utf-8")
     # Delete only generated metadata pages, never hand-written analyses.
     for p in ROOT.glob("youtube-*.html"):
@@ -149,13 +205,25 @@ def main():
     cards=[]
     for v in valid:
         img=f'<img src="{e(v["thumbnailUrl"])}" alt="{e(v["title"])}" loading="lazy" decoding="async" referrerpolicy="no-referrer">' if v["thumbnailUrl"] else '<span>Video</span>'
-        reviewed="Ausführliche Analyse" if any(x.get("id")==v["id"] and x.get("verified") for x in data) else "Videosteckbrief"
+        reviewed="Video mit Begleitartikel" if v["id"] in editorial else "Video ansehen"
         cards.append(f'<article class="aa-archive-card" data-category="{e(v["category"])}" data-seconds="{v["seconds"] if v["seconds"] is not None else -1}"><a class="aa-archive-thumb" href="{e(v["path"])}">{img}</a><div><p class="aa-archive-tag">{e(v["category"])} · {e(v["publishedAt"][:10])} · {stamp(v["seconds"])}</p><h2><a href="{e(v["path"])}">{e(v["title"])}</a></h2><p>{e(clean(v["description"])[:220])}</p><a href="{e(v["path"])}">{reviewed} öffnen →</a></div></article>')
     body=f'<p><a href="video-analysen.html">← Redaktionelle Videoanalysen</a></p><h1>Alle Amana Aktien Videos</h1><p>{len(valid)} öffentliche Videos zu Halal-Aktien, ETFs, Finanzwissen, Tipps, historischen News und Remindern. Automatischer Import vom YouTube-Kanal; Themen werden anhand der Titel zugeordnet.</p><p>News sind ein Archiv früherer Beiträge, kein Live-Nachrichtendienst. Kurzvideos werden nach Laufzeit gefiltert, nicht als offiziell bestätigte YouTube Shorts bezeichnet.</p><div class="aa-archive-filters"><label for="archive-query">Videos suchen</label><input id="archive-query" type="search" placeholder="Unternehmen, Thema, ETF …"><label for="archive-category">Thema</label><select id="archive-category">{options}</select><label for="archive-length">Länge</label><select id="archive-length"><option value="">Alle Längen</option><option value="short">Bis 3 Minuten</option><option value="long">Über 3 Minuten</option></select></div><p id="archive-count" role="status">{len(valid)} Videos</p><div class="aa-archive-grid">{"".join(cards)}</div><p>Quelle: <a href="https://www.youtube.com/@AmanaAktien/videos">Amana Aktien auf YouTube</a>.</p><script src="youtube-archive.js" defer></script>'
     archive=layout("Alle Videos: Halal Aktien, ETFs und Finanzwissen | Amana Aktien","Das vollständige Videoarchiv von Amana Aktien mit Aktienanalysen, ETFs, Tipps, News und Remindern.","youtube-archiv.html",body)
     archive=archive.replace("</head>",schema({"@context":"https://schema.org","@type":"CollectionPage","name":"Amana Aktien Videoarchiv","url":BASE+"youtube-archiv.html","inLanguage":"de"})+"</head>")
     (ROOT/"youtube-archiv.html").write_text(archive,encoding="utf-8")
+    # Persist only public sitemap metadata for deterministic offline validation.
+    (ROOT/"data/watch-videos.json").write_text(json.dumps(records,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    n,xml=generate_video()
+    if n!=len(records):raise ValueError("Video sitemap coverage mismatch")
+    (ROOT/"video-sitemap.xml").write_text(xml,encoding="utf-8")
     (ROOT/"sitemap.xml").write_text(generate(),encoding="utf-8")
-    print(f"Archive: {len(valid)} videos; {len(expected)} metadata pages; {len(valid)-len(expected)} existing editorial pages preserved.")
+    summary=f"Public videos: {len(valid)}; dedicated pages: {len(expected)}; video sitemap: {n}; excluded: {len(valid)-n}; editorial articles preserved: {len(editorial)}."
+    print(summary)
+    for v in valid:
+        if not eligible(v):print("Excluded from video sitemap:",v["id"])
+    import os
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as out:
+            out.write("\n## Video SEO coverage\n\n"+summary+"\n\nPlayer remains consent-gated; Google video indexing is not guaranteed.\n")
     for c,n in sorted(counts.items()):print(f"{c}: {n}")
 if __name__=="__main__":main()

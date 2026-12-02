@@ -8,6 +8,9 @@ on:
     paths:
       - 'scripts/youtube_inventory.py'
       - 'scripts/build_youtube_archive.py'
+      - 'scripts/generate_video_sitemap.py'
+      - 'data/videos.json'
+      - 'scripts/test_video_seo.py'
       - 'data/company-research.json'
       - 'data/equity-facts.json'
       - 'data/financial-research.json'
@@ -41,13 +44,15 @@ jobs:
           if-no-files-found: error
       - name: Build and validate public archive
         run: |
+          python3 scripts/test_video_seo.py
           python3 scripts/build_youtube_archive.py
+          python3 scripts/generate_video_sitemap.py
           python3 scripts/generate_sitemap.py --check
           python3 scripts/seo_audit.py
       - name: Commit generated archive
         id: publish
         run: |
-          git add -A -- 'youtube-*.html' sitemap.xml
+          git add -A -- 'youtube-*.html' sitemap.xml video-sitemap.xml data/watch-videos.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

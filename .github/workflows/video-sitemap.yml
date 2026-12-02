@@ -5,6 +5,8 @@ on:
     paths:
       - 'video-*.html'
       - 'data/videos.json'
+      - 'data/watch-videos.json'
+      - 'youtube-*.html'
       - 'scripts/generate_video_sitemap.py'
       - '.github/workflows/video-sitemap.yml'
       - 'video-sitemap.xml'
