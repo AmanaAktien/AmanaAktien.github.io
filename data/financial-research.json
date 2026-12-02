@@ -156,5 +156,716 @@
       ]
     ],
     "comment": "Der Auftragsbestand enthält Akquisitionseffekte und ist nicht mit Jahresumsatz gleichzusetzen. Cashflow-Wachstum muss gemeinsam mit Restrukturierungsaufwand, Aktienvergütung und Nettoaktienzahl bewertet werden."
+  },
+  "Zoetis": {
+    "period": "GJ 2025, 31.12.2025",
+    "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528026000011/zts-20251231.htm",
+    "rows": [
+      [
+        "Umsatz",
+        "9,467 Mrd. USD"
+      ],
+      [
+        "Umsatz Vorjahr",
+        "9,256 Mrd. USD"
+      ],
+      [
+        "Nettogewinn (zurechenbar)",
+        "2,673 Mrd. USD"
+      ],
+      [
+        "Nettogewinn Vorjahr",
+        "2,486 Mrd. USD"
+      ],
+      [
+        "Nettomarge (berechnet)",
+        "28,2 %"
+      ]
+    ],
+    "comment": "Das Gewinnwachstum übertraf das Umsatzwachstum. Für eine Kaufthese sind die Nachhaltigkeit der Margen, Produktkonzentration und Zulassungsrisiken entscheidend."
+  },
+  "Nike": {
+    "period": "GJ 2026, 31.05.2026",
+    "url": "https://investors.nike.com/news-events/press-releases/detail/571/nike-inc-reports-fiscal-2026-fourth-quarter-and-full-year-results",
+    "rows": [
+      [
+        "Umsatz",
+        "46,4 Mrd. USD"
+      ],
+      [
+        "Umsatzwachstum",
+        "0 % berichtet, −2 % währungsbereinigt"
+      ],
+      [
+        "Bruttomarge",
+        "42,9 %"
+      ],
+      [
+        "Großhandelsumsatz",
+        "27,5 Mrd. USD"
+      ],
+      [
+        "NIKE Direct",
+        "17,7 Mrd. USD"
+      ]
+    ],
+    "comment": "Der Großhandel legte zu, während der Direktvertrieb schrumpfte. Eine Turnaround-Bewertung muss Absatz, Rabatte und nachhaltige Margenerholung berücksichtigen."
+  },
+  "SAP": {
+    "period": "GJ 2025, 31.12.2025",
+    "url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/sap-20251231x20f.htm",
+    "rows": [
+      [
+        "Free Cashflow (Unternehmensdefinition)",
+        "8,24 Mrd. EUR"
+      ],
+      [
+        "Free Cashflow Vorjahr",
+        "4,22 Mrd. EUR"
+      ],
+      [
+        "FCF-Wachstum",
+        "+95 %"
+      ],
+      [
+        "Restrukturierungszahlungen",
+        "0,8 Mrd. EUR (Vorjahr 2,5 Mrd.)"
+      ]
+    ],
+    "comment": "Der Cashflow-Anstieg enthält einen erheblichen Effekt niedrigerer Restrukturierungszahlungen. Eine Bewertung sollte normalisierte Cashflows und Cloudwachstum berücksichtigen."
+  },
+  "CEWE": {
+    "period": "GJ 2025",
+    "url": "https://ir.cewe.de/nachrichten/cewe-erreicht-2025-alle-ziele-und-will-auch-2026-in-umsatz-und-ergebnis-weiter-zulegen/70292c17-c943-4783-bd11-4323b6ce54d8",
+    "rows": [
+      [
+        "Umsatz",
+        "ca. 865 Mio. EUR"
+      ],
+      [
+        "Umsatzwachstum",
+        "+3,8 %"
+      ],
+      [
+        "EBIT",
+        "88,2 Mio. EUR"
+      ],
+      [
+        "EBIT-Marge (berechnet)",
+        "10,2 %"
+      ]
+    ],
+    "comment": "Die historischen Ergebnisse betreffen den damaligen Konzernumfang. Verkäufe und Übernahmen müssen für die künftige Ertragskraft separat modelliert werden."
+  },
+  "Broadcom": {
+    "period": "GJ 2025, 02.11.2025",
+    "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526085691/d49254ddef14a.htm",
+    "rows": [
+      [
+        "Umsatz",
+        "63,9 Mrd. USD"
+      ],
+      [
+        "Operativer Cashflow",
+        "27,5 Mrd. USD"
+      ],
+      [
+        "Free Cashflow",
+        "26,9 Mrd. USD"
+      ],
+      [
+        "FCF-Marge (berechnet)",
+        "42,1 %"
+      ]
+    ],
+    "comment": "Die starke Cashgenerierung ist ein Qualitätsindikator, ersetzt aber keine Prüfung der Übernahmefinanzierung, Verschuldung und Kundenkonzentration."
+  },
+  "Rightmove": {
+    "period": "GJ 2025, 31.12.2025",
+    "url": "https://www.lse.co.uk/rns/RMV/annual-financial-report-3ixyw8qxwu2eipi.html",
+    "rows": [
+      [
+        "Umsatzwachstum",
+        "+9 %"
+      ],
+      [
+        "Bereinigtes operatives Gewinnwachstum",
+        "+9 %"
+      ],
+      [
+        "Bereinigtes unverwässertes EPS",
+        "29,1 Pence"
+      ],
+      [
+        "EPS Vorjahr",
+        "26,2 Pence"
+      ]
+    ],
+    "comment": "Ein wachsendes Ergebnis je Aktie unterstützt die Plattformthese. Die zukünftige Bewertung hängt davon ab, ob Reichweite und Preissetzung gegenüber konkurrierenden Immobilienportalen erhalten bleiben."
+  },
+  "Rollins": {
+    "period": "GJ 2025, 31.12.2025",
+    "url": "https://www.rollins.com/investors/financial-information/sec-filings/content/0000084839-26-000008/rol-20251231.htm",
+    "rows": [
+      [
+        "Umsatz",
+        "ca. 3,8 Mrd. USD"
+      ],
+      [
+        "Umsatzwachstum",
+        "+11 %"
+      ],
+      [
+        "Akquisitionsbeitrag zum Umsatzwachstum",
+        "4,1 Prozentpunkte"
+      ],
+      [
+        "Operative Marge",
+        "19,3 %"
+      ],
+      [
+        "Nettogewinn",
+        "526,7 Mio. USD"
+      ]
+    ],
+    "comment": "Ein Teil des Wachstums stammt aus Übernahmen; organische Entwicklung und Kapitalrendite nach Akquisitionen sind für die Bewertung besonders wichtig."
+  },
+  "Hermès": {
+    "period": "GJ 2025, 31.12.2025",
+    "url": "https://hermes.fr.digital-report.net/en/report/5309",
+    "rows": [
+      [
+        "Umsatz",
+        "16,002 Mrd. EUR"
+      ],
+      [
+        "Umsatzwachstum",
+        "+5,5 % berichtet"
+      ],
+      [
+        "Wiederkehrendes operatives Ergebnis",
+        "6,569 Mrd. EUR"
+      ],
+      [
+        "Wiederkehrende operative Marge",
+        "41,0 %"
+      ],
+      [
+        "Konzernanteil Nettogewinn",
+        "4,524 Mrd. EUR"
+      ]
+    ],
+    "comment": "Die außergewöhnliche Marge spricht für Preissetzungsmacht. Die Attraktivität der Aktie hängt jedoch vom Kaufpreis und der langfristigen Nachfrage nach exklusiven Produkten ab."
+  },
+  "Stryker": {
+    "period": "GJ 2025, 31.12.2025",
+    "url": "https://www.sec.gov/Archives/edgar/data/310764/000031076426000010/syk-20251231.htm",
+    "rows": [
+      [
+        "Umsatz",
+        "25,116 Mrd. USD"
+      ],
+      [
+        "Umsatzwachstum",
+        "+11,2 %"
+      ],
+      [
+        "Nettogewinn (GAAP)",
+        "3,246 Mrd. USD"
+      ],
+      [
+        "Verwässertes EPS (GAAP)",
+        "8,40 USD"
+      ],
+      [
+        "Bereinigtes verwässertes EPS",
+        "13,63 USD"
+      ]
+    ],
+    "comment": "Der große Abstand zwischen GAAP- und bereinigtem EPS verlangt eine Prüfung von Akquisitionen, Abschreibungen und Sonderaufwendungen; Bewertungsmultiples müssen dieselbe Ergebnisbasis verwenden."
+  },
+  "Boston Scientific": {
+    "period": "GJ 2025, 31.12.2025",
+    "url": "https://news.bostonscientific.com/2026-02-04-Boston-Scientific-announces-results-for-fourth-quarter-and-full-year-2025",
+    "rows": [
+      [
+        "Nettogewinn (GAAP, Stammaktionäre)",
+        "2,898 Mrd. USD"
+      ],
+      [
+        "Vorjahr",
+        "1,853 Mrd. USD"
+      ],
+      [
+        "EPS (GAAP)",
+        "1,94 USD"
+      ],
+      [
+        "Bereinigtes EPS",
+        "3,06 USD"
+      ],
+      [
+        "Q4-Umsatz (separater Zeitraum)",
+        "5,286 Mrd. USD"
+      ]
+    ],
+    "comment": "Das Ergebniswachstum ist positiv; eine Bewertung sollte insbesondere die unterschiedliche GAAP- und bereinigte Gewinnbasis und die Nachhaltigkeit des Produktwachstums berücksichtigen."
+  },
+  "ResMed": {
+    "period": "GJ 2026, 30.06.2026",
+    "url": "https://investor.resmed.com/sec-filings/content/0000943819-26-000047/rmd-20260630.htm",
+    "rows": [
+      [
+        "Umsatz",
+        "5,653 Mrd. USD"
+      ],
+      [
+        "Umsatz Vorjahr",
+        "5,146 Mrd. USD"
+      ],
+      [
+        "Nettogewinn",
+        "1,523 Mrd. USD"
+      ],
+      [
+        "Nettogewinn Vorjahr",
+        "1,401 Mrd. USD"
+      ],
+      [
+        "Nettomarge (berechnet)",
+        "26,9 %"
+      ]
+    ],
+    "comment": "Die steigenden Erlöse und Gewinne unterstützen die Geschäftsmodellthese. Neue Behandlungsmethoden, Erstattungsbedingungen und Geräteabsatz bleiben wichtige Sensitivitäten."
+  },
+  "Novo Nordisk": {
+    "period": "GJ 2025, 31.12.2025",
+    "url": "https://annualreport.novonordisk.com/2025/introducing-novo-nordisk/five-year-overview.html",
+    "rows": [
+      [
+        "Umsatz",
+        "309,064 Mrd. DKK"
+      ],
+      [
+        "Umsatzwachstum",
+        "+6,4 %"
+      ],
+      [
+        "EBIT",
+        "127,658 Mrd. DKK"
+      ],
+      [
+        "EBIT-Wachstum",
+        "−0,5 %"
+      ],
+      [
+        "EBIT-Marge (berechnet)",
+        "41,3 %"
+      ]
+    ],
+    "comment": "Das operative Ergebnis wuchs trotz höherer Umsätze nicht. Die Bewertung muss Wettbewerb, Preisdruck, Kapazitätsinvestitionen und mögliche Restrukturierungseffekte abbilden."
+  },
+  "Krones": {
+    "period": "GJ 2025",
+    "url": "https://www.krones.com/en/company/investor-relations/reports/krones-group-annual-report-2025/",
+    "rows": [
+      [
+        "Umsatz",
+        "5,664 Mrd. EUR"
+      ],
+      [
+        "Umsatzwachstum",
+        "+7,0 %"
+      ],
+      [
+        "EBITDA",
+        "602,3 Mio. EUR"
+      ],
+      [
+        "EBITDA-Wachstum",
+        "+12,2 %"
+      ],
+      [
+        "EBITDA-Marge",
+        "10,6 %"
+      ],
+      [
+        "FCF vor Akquisitionen",
+        "282,9 Mio. EUR"
+      ]
+    ],
+    "comment": "Das EBITDA stieg schneller als der Umsatz. Für die Kaufwürdigkeit sind Investitionszyklen, Auftragsqualität, Working Capital und eine gesonderte Prüfung der Endkundenaktivitäten relevant."
+  },
+  "FUCHS": {
+    "period": "GJ 2025",
+    "url": "https://www.fuchs.com/group/investor-relations/service-contact/key-figures/",
+    "rows": [
+      [
+        "Umsatz",
+        "3,563 Mrd. EUR"
+      ],
+      [
+        "Umsatz Vorjahr",
+        "3,525 Mrd. EUR"
+      ],
+      [
+        "EBIT",
+        "435 Mio. EUR"
+      ],
+      [
+        "EBIT Vorjahr",
+        "434 Mio. EUR"
+      ],
+      [
+        "EBIT-Marge (berechnet)",
+        "12,2 %"
+      ]
+    ],
+    "comment": "Stabile Erträge trotz moderatem Umsatzwachstum sprechen für Robustheit. Künftige Margen hängen unter anderem von Rohstoffkosten und Spezialproduktmix ab."
+  },
+  "Eckert & Ziegler": {
+    "period": "GJ 2025",
+    "url": "https://www.ezag.com/press/detail/?newsid=fed5ee7c-c71d-44e7-91f8-4c4f68dae342",
+    "rows": [
+      [
+        "Umsatz",
+        "312,0 Mio. EUR"
+      ],
+      [
+        "ISIN",
+        "DE0005659700"
+      ],
+      [
+        "Dividende (Vorschlag für 2025)",
+        "0,22 EUR je Aktie"
+      ],
+      [
+        "Umsatzprognose 2026 (damaliger Ausblick)",
+        "ca. 320 Mio. EUR"
+      ],
+      [
+        "Bereinigtes EBIT 2026 (damaliger Ausblick)",
+        "ca. 80 Mio. EUR"
+      ]
+    ],
+    "comment": "Das Radiopharmageschäft ist zentral. Prognosen sind keine Ist-Ergebnisse; Kapazitätsausbau und regulatorische Risiken bestimmen den möglichen Wertzuwachs."
+  },
+  "Ryanair": {
+    "period": "GJ 2026, 31.03.2026",
+    "url": "https://corporate.ryanair.com/news/ryanair-2025-26-pat-rises-40-to-e2-26bn-pre-except-traffic-grows-4-to-208m-despite-boeing-delays/",
+    "rows": [
+      [
+        "Gewinn nach Steuern vor Sondereffekten",
+        "2,26 Mrd. EUR"
+      ],
+      [
+        "Gewinnwachstum vor Sondereffekten",
+        "+40 %"
+      ],
+      [
+        "Passagiere",
+        "208 Mio."
+      ],
+      [
+        "Passagierwachstum",
+        "+4 %"
+      ],
+      [
+        "Linienflugumsatz",
+        "10,56 Mrd. EUR"
+      ]
+    ],
+    "comment": "Die Erholung der Tarife trug zum Gewinnanstieg bei. Normalisierte Gewinne über den Flugzyklus und die Flottenfinanzierung sind für eine belastbare Bewertung erforderlich."
+  },
+  "Scout24": {
+    "period": "GJ 2025",
+    "url": "https://www.scout24.com/en/investor-relations/financial-news/ir-news/detail/scout24-se-publishes-integrated-annual-report-2025-and-proposes-14-dividend-increase-guidance-for-2026-reiterated",
+    "rows": [
+      [
+        "Umsatzwachstum",
+        "+14,7 %"
+      ],
+      [
+        "EBITDA aus gewöhnlicher Geschäftstätigkeit",
+        "405,7 Mio. EUR"
+      ],
+      [
+        "Wachstum dieses EBITDA",
+        "+16,5 %"
+      ],
+      [
+        "Entsprechende EBITDA-Marge",
+        "62,5 %"
+      ]
+    ],
+    "comment": "Die Ergebnisentwicklung zeigt operativen Hebel. Das bereinigte EBITDA ist nicht der freie Cashflow; Investitionen, Abschreibungen und Akquisitionen bleiben relevant."
+  },
+  "AppLovin": {
+    "period": "GJ 2025, 31.12.2025",
+    "url": "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000010/app-20251231.htm",
+    "rows": [
+      [
+        "Umsatz",
+        "5,481 Mrd. USD"
+      ],
+      [
+        "Umsatz Vorjahr",
+        "3,224 Mrd. USD"
+      ],
+      [
+        "Nettogewinn",
+        "3,334 Mrd. USD"
+      ],
+      [
+        "Nettomarge (berechnet)",
+        "60,8 %"
+      ]
+    ],
+    "comment": "Das außergewöhnliche Wachstum und die hohe Nettomarge dürfen nicht ohne Prüfung der Ergebniszusammensetzung fortgeschrieben werden. Datenschutz, Plattformabhängigkeit und Werbeinhalte sind wichtige Risiken."
+  },
+  "Microsoft": {
+    "period": "GJ 2026, 30.06.2026",
+    "url": "https://www.microsoft.com/investor/reports/ar26/",
+    "rows": [
+      [
+        "Umsatz",
+        "331,8 Mrd. USD"
+      ],
+      [
+        "Umsatzwachstum",
+        "+18 %"
+      ],
+      [
+        "EBIT",
+        "155,237 Mrd. USD"
+      ],
+      [
+        "EBIT-Wachstum",
+        "+21 %"
+      ],
+      [
+        "EBIT-Marge (berechnet)",
+        "46,8 %"
+      ]
+    ],
+    "comment": "Cloud und KI treiben das Wachstum. Der hohe Infrastrukturbedarf macht den Cashflow nach Investitionen zu einer besonders wichtigen Bewertungsgröße."
+  },
+  "Alphabet": {
+    "period": "GJ 2025, 31.12.2025",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+    "rows": [
+      [
+        "Umsatz",
+        "402,8 Mrd. USD"
+      ],
+      [
+        "Nettogewinn",
+        "132,2 Mrd. USD"
+      ],
+      [
+        "Verwässertes EPS",
+        "10,81 USD"
+      ],
+      [
+        "Verwässertes EPS Vorjahr",
+        "8,04 USD"
+      ]
+    ],
+    "comment": "Das Ergebniswachstum ist stark. Für die Bewertung sind die Nachhaltigkeit der Suchwerbung, KI-Infrastrukturkosten und nicht operative Erträge gesondert zu betrachten."
+  },
+  "Tesla": {
+    "period": "GJ 2025, 31.12.2025",
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+    "rows": [
+      [
+        "Nettogewinn (Stammaktionäre)",
+        "3,79 Mrd. USD"
+      ],
+      [
+        "Gewinnrückgang",
+        "3,30 Mrd. USD"
+      ],
+      [
+        "Umsatzwachstum Energieerzeugung und -speicherung",
+        "+27 %"
+      ]
+    ],
+    "comment": "Die Entwicklung der Energiesparte kompensiert nicht automatisch schwächere Fahrzeugerträge. Eine Bewertung sollte belegte Cashflows von noch nicht realisierten Zukunftsprojekten trennen."
+  },
+  "MonotaRO": {
+    "period": "GJ 2025, 31.12.2025",
+    "url": "https://corp.monotaro.com/en/ir/finance/finance_01.html",
+    "rows": [
+      [
+        "Umsatz",
+        "333,880 Mrd. JPY"
+      ],
+      [
+        "Umsatzwachstum",
+        "+15,9 %"
+      ],
+      [
+        "EBIT",
+        "46,192 Mrd. JPY"
+      ],
+      [
+        "EBIT-Wachstum",
+        "+24,6 %"
+      ],
+      [
+        "Nettogewinn (zurechenbar)",
+        "32,434 Mrd. JPY"
+      ],
+      [
+        "EBIT-Marge (berechnet)",
+        "13,8 %"
+      ]
+    ],
+    "comment": "Die Ergebnisentwicklung übertrifft das Umsatzwachstum. Logistikproduktivität, Kundenbindung und Lagerumschlag sind entscheidend für die Fortsetzung dieses Trends."
+  },
+  "DISCO": {
+    "period": "GJ 2025, Ende 31.03.2026",
+    "url": "https://uk.marketscreener.com/news/disco-consolidated-financial-results-for-fiscal-year-2025-ce7f59d8d88df127",
+    "rows": [
+      [
+        "Umsatz",
+        "436,889 Mrd. JPY"
+      ],
+      [
+        "Umsatz Vorjahr",
+        "393,313 Mrd. JPY"
+      ],
+      [
+        "Umsatzwachstum",
+        "+11,1 %"
+      ]
+    ],
+    "comment": "Die Sekundärquelle gibt die Unternehmensmeldung wieder. Zyklische Halbleiterinvestitionen und die Nachfrage nach Präzisionsbearbeitung sind entscheidend; Margen und Bilanz sind noch anhand des Originalabschlusses zu prüfen."
+  },
+  "Monster Beverage": {
+    "period": "GJ 2025, 31.12.2025",
+    "url": "https://www.sec.gov/Archives/edgar/data/865752/000110465926020831/mnst-20251231x10k.htm",
+    "rows": [
+      [
+        "Umsatz",
+        "8,294 Mrd. USD"
+      ],
+      [
+        "Umsatzwachstum",
+        "+10,7 %"
+      ],
+      [
+        "EBIT",
+        "2,419 Mrd. USD"
+      ],
+      [
+        "EBIT-Marge",
+        "29,2 %"
+      ],
+      [
+        "Nettogewinn",
+        "1,905 Mrd. USD"
+      ]
+    ],
+    "comment": "Höhere Umsätze und Margen stärken die Ertragskraft. Das Alkoholsegment und andere nicht zulässige Erträge erfordern eine ausdrücklich gesonderte Scharia-Prüfung."
+  },
+  "Nemetschek": {
+    "period": "GJ 2025",
+    "url": "https://www.nemetschek.com/en/news-media/successful-fiscal-year-2025",
+    "rows": [
+      [
+        "EBITDA-Wachstum währungsbereinigt",
+        "+28,9 %"
+      ],
+      [
+        "Dividende (Vorschlag für 2025)",
+        "0,68 EUR"
+      ],
+      [
+        "Dividende Vorjahr",
+        "0,55 EUR"
+      ],
+      [
+        "Umsatz Media-Segment",
+        "121,0 Mio. EUR"
+      ]
+    ],
+    "comment": "Der Übergang zu wiederkehrenden Erlösen kann die Planbarkeit verbessern. Das Segmentergebnis darf nicht mit dem Konzern verwechselt werden; eine Bewertung muss Akquisitionen und Abonnementumstellung berücksichtigen."
+  },
+  "Copart": {
+    "period": "GJ 2026, 31.07.2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/900075/000119312526387902/cprt-ex99_1.htm",
+    "rows": [
+      [
+        "Umsatz",
+        "ca. 4,7 Mrd. USD"
+      ],
+      [
+        "Bruttogewinn",
+        "ca. 2,1 Mrd. USD"
+      ],
+      [
+        "Nettogewinn (zurechenbar)",
+        "ca. 1,5 Mrd. USD"
+      ]
+    ],
+    "comment": "Die gerundeten Jahreszahlen bestätigen die Größenordnung der historischen Videoangaben. Die weitere Bewertung hängt von Fahrzeugvolumen, Kosten und Transaktionsrisiken ab."
+  },
+  "Deckers Brands": {
+    "period": "GJ 2026, 31.03.2026",
+    "url": "https://ir.deckers.com/news-events/press-releases/detail/656/deckers-brands-reports-fourth-quarter-and-full-fiscal-year-2026-financial-results",
+    "rows": [
+      [
+        "Verwässertes EPS",
+        "7,02 USD"
+      ],
+      [
+        "EPS-Wachstum",
+        "+11 %"
+      ]
+    ],
+    "comment": "Das nach dem Video veröffentlichte Jahresergebnis darf nicht mit dem früheren Videokurs zu einem aktuellen KGV verbunden werden. Nachhaltige Markenentwicklung bleibt entscheidend."
+  },
+  "Tyler Technologies": {
+    "period": "GJ 2025, 31.12.2025",
+    "url": "https://www.sec.gov/Archives/edgar/data/860731/000086073126000013/a991earningsrelease12312025.htm",
+    "rows": [
+      [
+        "Umsatz",
+        "ca. 2,33 Mrd. USD"
+      ],
+      [
+        "Umsatzwachstum",
+        "+9,1 %"
+      ],
+      [
+        "Nettogewinn (GAAP)",
+        "315,6 Mio. USD"
+      ],
+      [
+        "Nettogewinn (Non-GAAP)",
+        "495,5 Mio. USD"
+      ],
+      [
+        "Verwässertes EPS (Non-GAAP)",
+        "11,31 USD"
+      ]
+    ],
+    "comment": "Der deutliche Unterschied zwischen bereinigtem und bilanziertem Gewinn muss bei der Bewertung berücksichtigt werden. Cloudmigration und öffentliche Haushalte bleiben zentrale Treiber."
+  },
+  "Globus Medical": {
+    "period": "GJ 2025, 31.12.2025",
+    "url": "https://www.sec.gov/Archives/edgar/data/1237831/000162828026011124/gmed-ye2025ex991.htm",
+    "rows": [
+      [
+        "Umsatz",
+        "2,9389 Mrd. USD"
+      ],
+      [
+        "Umsatzwachstum",
+        "+16,7 %"
+      ]
+    ],
+    "comment": "Der Umsatzanstieg beinhaltet Akquisitionseffekte. Für die Kaufthese ist organisches Wachstum nach Integration entscheidend."
   }
 }
