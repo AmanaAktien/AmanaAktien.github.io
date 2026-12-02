@@ -60,7 +60,7 @@ def generate():
             if not isinstance(item["seconds"],int) or item["seconds"]<=0:raise ValueError("Invalid duration")
             expected["duration"]=item["duration"]
             if len(item["description"])>2048:raise ValueError("Description exceeds sitemap limit")
-            if f\'data-aa-video="{video_id}"\' not in raw or f\'data-embed-url="{player}"\' not in raw:raise ValueError("Missing video player facade: "+path)
+            if f'data-aa-video="{video_id}"' not in raw or f'data-embed-url="{player}"' not in raw:raise ValueError("Missing video player facade: "+path)
         if not any(isinstance(o,dict) and o.get("@type")=="VideoObject" and all(o.get(k)==v for k,v in expected.items()) for o in schema.objects):
             raise ValueError("Missing or mismatched VideoObject: "+path)
         for key in ("title","description"):

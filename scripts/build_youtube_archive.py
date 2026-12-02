@@ -173,7 +173,7 @@ def main():
         body+=f'<div class="aa-original-description">{e(desc)}</div>' if desc.strip() else '<p>Für dieses Video ist keine Beschreibung hinterlegt. Die Aussagen sind nur im Originalvideo verfügbar.</p>'
         body+=chapters(desc,id)
         if id in editorial:
-            body+=f\'<p><a href="{e(editorial[id])}">Redaktionellen Begleitartikel lesen →</a></p>\'
+            body+=f'<p><a href="{e(editorial[id])}">Redaktionellen Begleitartikel lesen →</a></p>'
         body+=editorial_context(v)
         body+='<h2>Prüffragen und weiterführende Tipps</h2><p>Allgemeine redaktionelle Prüfhilfe, keine Wiedergabe konkreter Videoaussagen.</p><ul>'+''.join(f'<li>{e(x)}</li>' for x in CHECKS[c])+'</ul>'
         body+='<h2>Weitere Videos zum Thema</h2><ul>'+''.join(f'<li><a href="{e(x["path"])}">{e(x["title"])}</a></li>' for x in related)+'</ul><p><a href="methodik.html">Analysemethodik</a> · <a href="aaoifi-standard-erklaert.html">AAOIFI</a> · <a href="purification-erklaert.html">Purification</a></p>'
