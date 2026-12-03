@@ -61,9 +61,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://amanaaktien.de/halal-aktien-liste.html</loc>
-  </url>
-  <url>
     <loc>https://amanaaktien.de/halal-etf-liste.html</loc>
     <image:image>
       <image:loc>https://amanaaktien.de/logo.svg</image:loc>
@@ -160,12 +157,6 @@
     </image:image>
     <image:image>
       <image:loc>https://amanaaktien.de/youssef-chafi.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://amanaaktien.de/vergleich.html</loc>
-    <image:image>
-      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
     </image:image>
   </url>
   <url>
