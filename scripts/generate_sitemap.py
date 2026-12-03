@@ -25,7 +25,7 @@ class Page(HTMLParser):
             self.robots.extend(a.get("content", "").lower().replace(",", " ").split())
         if tag == "img":
             src = a.get("src", "")
-            if src.startswith("images/analysen/") or src == "youssef-chafi.webp":
+            if src.startswith("images/analysen/") or src in ("youssef-chafi.webp", "logo.svg"):
                 if (ROOT / src).is_file():
                     self.images.add(BASE + src)
 
