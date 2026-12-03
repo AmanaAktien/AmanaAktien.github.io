@@ -164,6 +164,26 @@ def main():
     robots = (ROOT/"robots.txt").read_text(encoding="utf-8")
     if "Sitemap: "+BASE+"sitemap.xml" not in robots.splitlines():
         report("error","robots.txt","Missing canonical sitemap declaration")
+    video_ns = "http://www.google.com/schemas/sitemap-video/1.1"
+    try:
+        video_tree = ET.parse(ROOT / "video-sitemap.xml")
+        seen = set()
+        for entry in video_tree.findall(f"{{{NS}}}url"):
+            url = entry.findtext(f"{{{NS}}}loc") or ""
+            if url in seen or url not in expected_urls:
+                report("error", "video-sitemap.xml", "Duplicate or non-indexable video URL: " + url)
+            seen.add(url)
+            for video in entry.findall(f"{{{video_ns}}}video"):
+                for field, limit in (("title", 100), ("description", 2048)):
+                    value = video.findtext(f"{{{video_ns}}}{field}") or ""
+                    if not value.strip() or len(value) > limit:
+                        report("error", "video-sitemap.xml", f"Invalid {field} length: {url}")
+                for field in ("thumbnail_loc", "player_loc"):
+                    value = video.findtext(f"{{{video_ns}}}{field}") or ""
+                    if not value.startswith("https://"):
+                        report("error", "video-sitemap.xml", f"Missing HTTPS {field}: {url}")
+    except (OSError, ET.ParseError) as exc:
+        report("error", "video-sitemap.xml", str(exc))
     counts = Counter(level for level,_,_ in issues)
     lines = [f"# SEO Audit", "", f"{len(docs)} HTML pages checked; {len(expected_urls)} indexable.", "", f"Errors: {counts['error']} | Warnings: {counts['warning']}", ""]
     for level,path,message in sorted(set(issues)):
