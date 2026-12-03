@@ -2,15 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://amanaaktien.de/</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/aaoifi-standard-erklaert.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://amanaaktien.de/youssef-chafi.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/adobe-aktie-analyse.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/aktien-analysen.html</loc>
@@ -20,20 +29,32 @@
     <image:image>
       <image:loc>https://amanaaktien.de/images/analysen/kimberly-clark.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/beratung.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://amanaaktien.de/youssef-chafi.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/blog.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/ferrari-aktie-halal-oder-haram.html</loc>
     <image:image>
       <image:loc>https://amanaaktien.de/images/analysen/ferrari.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://amanaaktien.de/youssef-chafi.webp</image:loc>
@@ -44,9 +65,15 @@
   </url>
   <url>
     <loc>https://amanaaktien.de/halal-etf-liste.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/halal-etfs.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://amanaaktien.de/youssef-chafi.webp</image:loc>
     </image:image>
@@ -54,11 +81,17 @@
   <url>
     <loc>https://amanaaktien.de/halal-investieren-anfaenger.html</loc>
     <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://amanaaktien.de/youssef-chafi.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/ist-aktien-investieren-halal.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://amanaaktien.de/youssef-chafi.webp</image:loc>
     </image:image>
@@ -69,32 +102,56 @@
       <image:loc>https://amanaaktien.de/images/analysen/kimberly-clark.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://amanaaktien.de/youssef-chafi.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/lexikon.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/links.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/methodik.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/mitwirken.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/purification-erklaert.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://amanaaktien.de/youssef-chafi.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/rechner.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/sukuk-erklaert.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://amanaaktien.de/youssef-chafi.webp</image:loc>
     </image:image>
@@ -102,38 +159,71 @@
   <url>
     <loc>https://amanaaktien.de/ueber-mich.html</loc>
     <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://amanaaktien.de/youssef-chafi.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/vergleich.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/video-adobe-globus-workday.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/video-altersvorsorgedepot-2027.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/video-analysen.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/video-copart.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/video-deckers.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/video-globus-medical.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/video-igda-purification.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/video-tyler-technologies.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/watchlist.html</loc>
+    <image:image>
+      <image:loc>https://amanaaktien.de/logo.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://amanaaktien.de/youtube--6ZFeNkk-Ro.html</loc>
