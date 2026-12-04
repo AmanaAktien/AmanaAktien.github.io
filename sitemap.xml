@@ -3,6 +3,12 @@
   <url>
     <loc>https://amanaaktien.de/</loc>
     <image:image>
+      <image:loc>https://amanaaktien.de/images/analysen/ferrari.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://amanaaktien.de/images/analysen/kimberly-clark.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://amanaaktien.de/logo.svg</image:loc>
     </image:image>
   </url>
