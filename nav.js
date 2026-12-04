@@ -19,7 +19,7 @@ style.textContent=`
 body{background:var(--bg)!important;color:var(--text)!important}
 #aa-nav,#aa-nav *{box-sizing:border-box}
 #aa-nav{position:sticky;top:0;z-index:500;background:#fff;border-bottom:1px solid #e6dece;padding:0 24px;font-family:'DM Sans',system-ui,sans-serif;line-height:1.4;color:#1a1814}
-#aa-nav .aa-nav-inner{max-width:1360px;margin:auto;display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:24px}
+#aa-nav .aa-nav-inner{max-width:1600px;margin:auto;display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:20px}
 #aa-nav a{text-decoration:none}
 #aa-nav .aa-nav-brand{display:flex;align-items:center;gap:10px;flex-shrink:0;color:#1a1814}
 #aa-nav .aa-nav-logo{width:42px;height:42px;display:grid;place-items:center;background:#a07830;color:#fff;border-radius:8px;font-size:23px}
@@ -58,10 +58,9 @@ body{background:var(--bg)!important;color:var(--text)!important}
 #aa-mobileNav a small{display:block;font-size:12px;color:#625b50}
 #aa-mobileNav a:hover,#aa-mobileNav a[aria-current="page"]{background:#f4ecdb;color:#805b20}
 #aa-mobileNav .aa-nav-cta{margin-top:12px;color:white;text-align:center}
-@media(min-width:1001px){#aa-mobileNav{display:none!important}#aa-nav .aa-nav-links{display:flex}#aa-nav .aa-hamburger{display:none}}
-@media(min-width:1001px) and (max-width:1450px){#aa-nav{padding:0 16px}#aa-nav .aa-nav-inner{display:grid;grid-template-columns:1fr auto;gap:0;min-height:0}#aa-nav .aa-nav-brand,#aa-nav .aa-nav-right{min-height:66px}#aa-nav .aa-nav-right{grid-column:2;grid-row:1}#aa-nav .aa-nav-links{grid-column:1/-1;grid-row:2;min-height:48px;justify-content:center;gap:6px;border-top:1px solid #eee8dd}#aa-nav .aa-group-btn{font-size:14px;padding:0 8px}}
-@media(min-width:1451px) and (max-width:1550px){#aa-nav{padding:0 16px}#aa-nav .aa-nav-inner{gap:12px}#aa-nav .aa-group-btn{padding:0 8px;font-size:15px}#aa-nav .aa-brand-title{font-size:20px}#aa-nav .aa-nav-cta{font-size:14px;padding:9px 10px}}
-@media(max-width:1000px){#aa-nav .aa-nav-links,#aa-nav .aa-desktop-cta{display:none}#aa-nav .aa-hamburger{display:block}#aa-nav .aa-nav-inner{min-height:68px}#aa-mobileNav{max-height:calc(100dvh - 68px)}}
+@media(min-width:1181px){#aa-mobileNav{display:none!important}#aa-nav .aa-nav-links{display:flex;justify-content:center;flex:1;min-width:0}#aa-nav .aa-hamburger{display:none}}
+@media(min-width:1181px) and (max-width:1600px){#aa-nav{padding:0 16px}#aa-nav .aa-nav-inner{gap:12px;min-height:72px}#aa-nav .aa-nav-links{gap:2px;min-height:72px}#aa-nav .aa-group-btn{font-size:clamp(13px,1.05vw,15px);padding:0 7px}#aa-nav .aa-brand-title{font-size:20px}#aa-nav .aa-nav-logo{width:38px;height:38px}#aa-nav .aa-nav-brand{gap:8px}#aa-nav .aa-nav-right{gap:7px}#aa-nav .aa-nav-cta{font-size:13px;padding:10px 12px}#aa-nav .aa-search{width:32px}}
+@media(max-width:1180px){#aa-nav .aa-nav-links,#aa-nav .aa-desktop-cta{display:none}#aa-nav .aa-hamburger{display:block}#aa-nav .aa-nav-inner{min-height:68px}#aa-mobileNav{max-height:calc(100dvh - 68px)}}
 @media(max-width:480px){#aa-nav{padding:0 14px}#aa-nav .aa-brand-title{font-size:20px}#aa-nav .aa-nav-inner{gap:8px}#aa-nav .aa-nav-right{gap:6px}}
 `;
 document.head.appendChild(style);
@@ -104,7 +103,7 @@ nodes.forEach(el=>{const btn=el.querySelector('button');el.addEventListener('poi
 toggle.addEventListener('click',()=>mobileState(mobile.hidden));mobile.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileState(false)));
 document.addEventListener('pointerdown',e=>{if(!nav.contains(e.target)){closeAll();mobileState(false)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const active=nodes.find(n=>n.classList.contains('open'));closeAll();if(active)active.querySelector('button').focus();if(!mobile.hidden){mobileState(false);toggle.focus()}}});
-matchMedia('(min-width:1001px)').addEventListener('change',()=>{mobileState(false);closeAll()});installSiteExtras();
+matchMedia('(min-width:1181px)').addEventListener('change',()=>{mobileState(false);closeAll()});installSiteExtras();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',injectNav);else injectNav();
 })();
