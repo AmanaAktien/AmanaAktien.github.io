@@ -27,6 +27,7 @@ body{background:var(--bg)!important;color:var(--text)!important}
 #aa-nav .aa-nav-links{display:flex;align-items:stretch;gap:4px;list-style:none;padding:0;margin:0;min-height:76px}
 #aa-nav .aa-nav-direct{display:flex;align-items:stretch}#aa-nav .aa-nav-group{position:relative;display:flex;align-items:stretch;margin:0;padding:0}
 #aa-nav .aa-group-btn{font:600 16px/1.4 'DM Sans',system-ui,sans-serif;display:flex;align-items:center;gap:8px;padding:0 10px;border:0;border-bottom:3px solid transparent;background:transparent;color:#27241f;cursor:pointer;white-space:nowrap}
+#aa-nav .aa-nav-links .aa-group-btn{transition:color .18s ease,background-color .18s ease,border-color .18s ease}#aa-nav .aa-nav-links .aa-group-btn:hover,#aa-nav .aa-nav-links .aa-group-btn:focus-visible{color:#805b20;background:#f4ecdb;border-bottom-color:#a07830}
 #aa-nav .aa-chevron{width:8px;height:8px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg);margin-top:-4px;transition:transform .15s}
 #aa-nav .aa-nav-group.open>.aa-group-btn,#aa-nav .aa-group-btn:hover,#aa-nav .aa-group-btn:focus-visible,#aa-nav .aa-group-btn.aa-nav-active{color:#805b20;background:#f8f4eb;border-bottom-color:#a07830}
 #aa-nav .aa-nav-group.open .aa-chevron{transform:rotate(225deg);margin-top:4px}
@@ -56,9 +57,10 @@ body{background:var(--bg)!important;color:var(--text)!important}
 #aa-mobileNav a small{display:block;font-size:12px;color:#625b50}
 #aa-mobileNav a:hover,#aa-mobileNav a[aria-current="page"]{background:#f4ecdb;color:#805b20}
 #aa-mobileNav .aa-nav-cta{margin-top:12px;color:white;text-align:center}
-@media(min-width:1401px){#aa-mobileNav{display:none!important}}
-@media(max-width:1400px){#aa-nav .aa-nav-links,#aa-nav .aa-desktop-cta{display:none}#aa-nav .aa-hamburger{display:block}#aa-nav .aa-nav-inner{min-height:68px}#aa-mobileNav{max-height:calc(100dvh - 68px)}}
-@media(min-width:1401px) and (max-width:1550px){#aa-nav{padding:0 16px}#aa-nav .aa-nav-inner{gap:12px}#aa-nav .aa-group-btn{padding:0 8px;font-size:15px}#aa-nav .aa-brand-title{font-size:19px}#aa-nav .aa-nav-cta{font-size:14px;padding:9px 10px}}
+@media(min-width:1001px){#aa-mobileNav{display:none!important}#aa-nav .aa-nav-links{display:flex}#aa-nav .aa-hamburger{display:none}}
+@media(min-width:1001px) and (max-width:1250px){#aa-nav{padding:0 16px}#aa-nav .aa-nav-inner{display:grid;grid-template-columns:1fr auto;gap:0;min-height:0}#aa-nav .aa-nav-brand,#aa-nav .aa-nav-right{min-height:66px}#aa-nav .aa-nav-right{grid-column:2;grid-row:1}#aa-nav .aa-nav-links{grid-column:1/-1;grid-row:2;min-height:48px;justify-content:center;gap:12px;border-top:1px solid #eee8dd}#aa-nav .aa-group-btn{font-size:15px;padding:0 12px}}
+@media(min-width:1251px) and (max-width:1550px){#aa-nav{padding:0 16px}#aa-nav .aa-nav-inner{gap:12px}#aa-nav .aa-group-btn{padding:0 8px;font-size:15px}#aa-nav .aa-brand-title{font-size:20px}#aa-nav .aa-nav-cta{font-size:14px;padding:9px 10px}}
+@media(max-width:1000px){#aa-nav .aa-nav-links,#aa-nav .aa-desktop-cta{display:none}#aa-nav .aa-hamburger{display:block}#aa-nav .aa-nav-inner{min-height:68px}#aa-mobileNav{max-height:calc(100dvh - 68px)}}
 @media(max-width:480px){#aa-nav{padding:0 14px}#aa-nav .aa-brand-title{font-size:20px}#aa-nav .aa-nav-inner{gap:8px}#aa-nav .aa-nav-right{gap:6px}}
 `;
 document.head.appendChild(style);
@@ -101,7 +103,7 @@ nodes.forEach(el=>{const btn=el.querySelector('button');el.addEventListener('poi
 toggle.addEventListener('click',()=>mobileState(mobile.hidden));mobile.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileState(false)));
 document.addEventListener('pointerdown',e=>{if(!nav.contains(e.target)){closeAll();mobileState(false)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const active=nodes.find(n=>n.classList.contains('open'));closeAll();if(active)active.querySelector('button').focus();if(!mobile.hidden){mobileState(false);toggle.focus()}}});
-matchMedia('(min-width:1401px)').addEventListener('change',()=>{mobileState(false);closeAll()});installSiteExtras();
+matchMedia('(min-width:1001px)').addEventListener('change',()=>{mobileState(false);closeAll()});installSiteExtras();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',injectNav);else injectNav();
 })();
